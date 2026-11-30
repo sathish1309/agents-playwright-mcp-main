@@ -57,7 +57,7 @@
     "eslint-plugin-playwright": "^2.10.4",
     "husky": "^9.0.0",
     "jszip": "^3.10.1",
-    "nodemailer": "^9.0.3",
+    "nodemailer": "^10.6.1",
     "playwright-bdd": "^9.2.0"
   }
 }
