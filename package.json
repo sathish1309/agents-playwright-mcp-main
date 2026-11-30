@@ -58,6 +58,6 @@
     "husky": "^9.0.0",
     "jszip": "^3.10.1",
     "nodemailer": "^9.0.3",
-    "playwright-bdd": "^9.2.0"
+    "playwright-bdd": "^9.2.1"
   }
 }
