@@ -265,5 +265,5 @@ change) -- covering:
 - Baseline vs. final verification numbers.
 - Anything encountered that this guide doesn't yet cover.
 
-Bring this report back to `solventum-playwright-mcp` as the basis for a PR against
+Bring this report back to `techno-playwright-mcp` as the basis for a PR against
 this guide -- that is how the next runbook gets better than this one.

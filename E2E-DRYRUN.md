@@ -2,9 +2,9 @@
 
 This guide is a practical walkthrough for running a complete end-to-end dry run in this framework using three Copilot agents:
 
-- solventum-tester: create tests from plain-English scenarios
-- solventum-dev: update framework code safely
-- solventum-reviewer: perform invariant-based PR review
+- Tester: create tests from plain-English scenarios
+- Developer: update framework code safely
+- Reviewer: perform invariant-based PR review
 
 Use this for a live demo, onboarding, or self-paced practice.
 
@@ -103,22 +103,22 @@ Only proceed to scenario authoring after these checks are green.
 
 ## What You Will Demo
 
-- Track A: Test authoring with solventum-tester
-- Track B: Framework update with solventum-dev
-- Track C: PR review with solventum-reviewer
+- Track A: Test authoring with Tester
+- Track B: Framework update with Developer
+- Track C: PR review with Reviewer
 
 Recommended duration: 30 to 45 minutes.
 
-## Track A: Create Tests with solventum-tester
+## Track A: Create Tests with Tester
 
-Switch Copilot to the solventum-tester agent.
+Switch Copilot to the Tester agent.
 
 ### Step A1: Ask for a scenario template
 
 Prompt:
 
 ```text
-Create a v5.1 scenario template for a smoke test that validates top navigation to Medical from the Solventum homepage in prod-public.
+Create a v5.1 scenario template for a smoke test that validates top navigation to Medical from the Techno homepage in prod-public.
 ```
 
 Expected result:
@@ -160,7 +160,7 @@ Expected result:
 Prompt:
 
 ```text
-Visit https://www.solventum.com and confirm that a Medical navigation link is present. Report what text and URL evidence you found.
+Visit https://demowebshop.tricentis.com and confirm that a Medical navigation link is present. Report what text and URL evidence you found.
 ```
 
 Expected result:
@@ -191,7 +191,7 @@ Note:
 Important:
 
 - Stub generation is not completion. The dry run is only complete when step definitions for the new scenario are implemented.
-- If generated steps include TODO placeholders or unsupported wording, switch to `solventum-dev` to implement or refactor the step code.
+- If generated steps include TODO placeholders or unsupported wording, switch to `Developer` to implement or refactor the step code.
 - Reuse existing parameterized steps in `steps/common/` whenever possible. Avoid duplicate wording that creates ambiguous/duplicate step definitions.
 
 Prompt:
@@ -238,9 +238,9 @@ If you get `Error: No tests found`:
 - Re-run feature generation for the scenario, then run `npm run bddgen` and `npm run test:smoke` again.
 - In branches with only `features/api/*` present, smoke functional discovery can be empty until at least one non-API `@smoke` feature exists.
 
-## Track B: Update the Framework with solventum-dev
+## Track B: Update the Framework with Developer
 
-Switch Copilot to the solventum-dev agent.
+Switch Copilot to the Developer agent.
 
 Use a small, safe change for demo purposes, such as updating internal docs wording, implementing generated step code, or adding a minor MCP test.
 
@@ -296,9 +296,9 @@ Important:
 npm run visual:update-baselines
 ```
 
-## Track C: PR Review with solventum-reviewer
+## Track C: PR Review with Reviewer
 
-Switch Copilot to the solventum-reviewer agent.
+Switch Copilot to the Reviewer agent.
 
 This agent is read-only for review workflows. It should not edit files.
 

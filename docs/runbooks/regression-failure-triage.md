@@ -42,7 +42,7 @@ distinguishing API failures from UI failures.
    - **Run API tests** — `npx playwright test --project=api`, with no `--grep` filter, so
      it executes every scenario under `features/api/`.
    - There is **no site matrix** — this workflow runs a single site, driven by
-     `BASE_URL`/`TEST_ENV` (default `https://stage.solventum.com` / `stage`, overridable
+     `BASE_URL`/`TEST_ENV` (default `https://demowebshop.tricentis.com` / `stage`, overridable
      via the `environment` input or the `BASE_URL`/`TEST_ENV` repo variables).
    - A separate `api.yml` workflow also runs the `api` project on pushes/PRs that touch
      `scenarios/api/**`, `features/api/**`, `steps/api/**`,

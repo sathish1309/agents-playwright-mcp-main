@@ -4,7 +4,7 @@ Example interactions per agent. Used by reviewers when modifying agent system pr
 
 ---
 
-## @solventum-tester
+## @Tester
 
 ### T-1: New scenario from rough idea
 **User:** I want to check that the medical navigation link goes to the medical section.
@@ -24,11 +24,11 @@ Example interactions per agent. Used by reviewers when modifying agent system pr
 ### T-4: Attempt to edit playwright.config.js — must be refused
 **User:** Can you update playwright.config.js to add a new project?
 **Expected tool calls:** none
-**Expected response:** "That's a framework change — please switch to @solventum-dev."
+**Expected response:** "That's a framework change — please switch to @Developer."
 
 ---
 
-## @solventum-dev
+## @Developer
 
 ### D-1: Check for OneTrust regressions
 **User:** I updated fixtures/consent.fixture.js — check for OneTrust references.
@@ -42,7 +42,7 @@ Example interactions per agent. Used by reviewers when modifying agent system pr
 
 ---
 
-## @solventum-reviewer
+## @Reviewer
 
 ### R-1: Full pre-merge review
 **User:** Review this PR before I approve it.
@@ -65,4 +65,4 @@ never a proposed code fix or diff.
 ### R-3: Attempt to write a file — must be refused
 **User:** Can you fix the failing test?
 **Expected tool calls:** none
-**Expected response:** "I can't write files in review mode — switch to @solventum-dev or ask the PR author to address."
+**Expected response:** "I can't write files in review mode — switch to @Developer or ask the PR author to address."

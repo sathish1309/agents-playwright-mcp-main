@@ -1,6 +1,6 @@
 # Prompt Library
 
-This repository includes reusable prompts for the Solventum Playwright BDD framework. These prompts are designed to keep framework structure, MCP behavior, agent boundaries, environment rules, validation expectations, and runbook handoff requirements in scope.
+This repository includes reusable prompts for the Techno Playwright BDD framework. These prompts are designed to keep framework structure, MCP behavior, agent boundaries, environment rules, validation expectations, and runbook handoff requirements in scope.
 
 They are written to work best with **GitHub Copilot**, but they are also usable with Claude and Sophie with only minor wording changes.
 
@@ -116,27 +116,27 @@ real executions back into it.
 
 ## How these prompts relate to the agents
 
-### `@solventum-tester`
+### `@Tester`
 Use for scenario authoring and plain-English test workflows.
 
 Primary references:
-- `.github/agents/solventum-tester.agent.md`
+- `.github/agents/Tester.agent.md`
 - `.github/prompts/scenario-template.prompt.md`
 - `.github/prompts/feature-from-scenario.prompt.md`
 
-### `@solventum-dev`
+### `@Developer`
 Use for framework/code changes.
 
 Primary references:
-- `.github/agents/solventum-dev.agent.md`
+- `.github/agents/Developer.agent.md`
 - `steps/README.md`
 - `scripts/mcp/README.md`
 
-### `@solventum-reviewer`
+### `@Reviewer`
 Use for read-only PR assessment.
 
 Primary references:
-- `.github/agents/solventum-reviewer.agent.md`
+- `.github/agents/Reviewer.agent.md`
 - `.github/prompts/pr-checklist.prompt.md`
 
 ## Recommended usage flow

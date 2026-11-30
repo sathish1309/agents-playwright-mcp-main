@@ -22,7 +22,7 @@ the full reuse rule and layout.
 
 ## MCP (Model Context Protocol)
 
-The protocol the `solventum-framework` MCP server (`scripts/mcp/`) uses to expose
+The protocol the `techno-framework` MCP server (`scripts/mcp/`) uses to expose
 framework tools - scenario linting, test-data lookup, PII scanning, feature-file
 generation, test-failure diagnosis and locator lookup - to AI agents. The server is the
 real enforcement boundary: it validates every input in Node, not the LLM. Full tool
@@ -48,7 +48,7 @@ a different base URL per tier via [fixtures/test-data/sites.js](../fixtures/test
 
 ## Divisions / SKUs
 
-Solventum's five business divisions (Medical, Oral Care, Health Information & Technology,
+Techno's five business divisions (Medical, Oral Care, Health Information & Technology,
 Purification & Filtration, Patients & Consumers) and their product SKUs are centralized
 in [fixtures/test-data/divisions.js](../fixtures/test-data/divisions.js) and [fixtures/test-data/skus.js](../fixtures/test-data/skus.js) - never hardcode a division name, nav label, or SKU string directly in a scenario or step file.
 

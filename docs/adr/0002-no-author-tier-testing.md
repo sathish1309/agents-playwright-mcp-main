@@ -8,7 +8,7 @@ Accepted
 
 The framework's environment model is defined in `fixtures/test-data/environments.js` and
 currently supports `prod-public`, `dev`, `qa`, and `stage`. Site-specific base URLs are
-resolved through `fixtures/test-data/sites.js` for Solventum, Littmann, and Adobe
+resolved through `fixtures/test-data/sites.js` for Techno, Littmann, and Adobe
 Learning. These targets represent public or publish-facing routes, with authentication
 only where the selected tier requires it.
 

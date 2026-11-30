@@ -9,8 +9,8 @@ permissions:
 jobs:
   browserstack:
     name: BrowserStack UI Tests (Mac Safari)
-    # Must run on a runner already inside the Solventum network: BrowserStack Local
-    # needs direct access to stage.solventum.com/stage.littmann.com to tunnel them (see
+    # Must run on a runner already inside the Techno network: BrowserStack Local
+    # needs direct access to stage.demowebshop.tricentis.com/stage.littmann.com to tunnel them (see
     # browserstack.yml browserStackLocalOptions.only). A GitHub-hosted runner cannot
     # reach those hosts at all.
     runs-on: arc-martech-dev

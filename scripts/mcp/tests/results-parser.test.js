@@ -118,7 +118,7 @@ test.describe('results-parser', () => {
     const scenario = FIXTURE.suites[2].specs[0].tests[0].results[0];
     const details = extractLocatorDetails(scenario.error.message);
     expect(details.locator).toBe("getByRole('heading')");
-    expect(details.expected).toBe('"Welcome to Solventum"');
+    expect(details.expected).toBe('"Welcome to Techno"');
     expect(details.received).toBe('"Welcome to 3M"');
     expect(details.notFound).toBe(false);
   });

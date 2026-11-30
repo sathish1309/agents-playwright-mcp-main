@@ -12,8 +12,6 @@
  */
 
 import { runGitCommand } from './mcp/lib/git-helpers.js';
-import { matchScenarioSteps } from './mcp/tools/match-scenario-steps.js';
-import { findDuplicateScenarios } from './mcp/tools/find-duplicate-scenarios.js';
 
 /**
  * pair.a/pair.b (from findDuplicateScenarios) come from Node's relative(), which uses
@@ -57,6 +55,9 @@ export async function checkScenarioReuse() {
   if (staged.length === 0) {
     return { warnings, errors, stagedScenarioCount: 0 };
   }
+
+  const { matchScenarioSteps } = await import('./mcp/tools/match-scenario-steps.js');
+  const { findDuplicateScenarios } = await import('./mcp/tools/find-duplicate-scenarios.js');
 
   for (const file of staged) {
     const result = await matchScenarioSteps({ scenarioPath: file });

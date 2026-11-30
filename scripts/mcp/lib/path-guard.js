@@ -1,5 +1,5 @@
 /**
- * path-guard.js — Path validation for the solventum-framework MCP server.
+ * path-guard.js — Path validation for the techno-framework MCP server.
  * assertPathInScope() is the primary gatekeeper against path traversal and
  * symlink escapes. assertFileSize() is the shared read-size cap.
  */

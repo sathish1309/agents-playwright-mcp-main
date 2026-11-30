@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import axios from 'axios';
 
-const DEFAULT_PROJECT_NAME = 'Solventum-MarTech-AI-Automation-Framework';
+const DEFAULT_PROJECT_NAME = 'Techno-MarTech-AI-Automation-Framework';
 
 function requireEnv(name) {
   const value = process.env[name]?.trim();

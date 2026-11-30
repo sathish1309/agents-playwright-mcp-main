@@ -1,10 +1,10 @@
 # Planning a Framework Change
 
-Use this prompt when you want an AI assistant to turn a requested change into a repo-aware implementation plan for the Solventum Playwright BDD framework.
+Use this prompt when you want an AI assistant to turn a requested change into a repo-aware implementation plan for the Techno Playwright BDD framework.
 
 ## Prompt
 
-You are planning a change for the `solventum-playwright-mcp` repository.
+You are planning a change for the `techno-playwright-mcp` repository.
 
 This repository has three layers that must always be considered:
 
@@ -49,9 +49,9 @@ Always evaluate whether the requested change affects any of these areas, even if
 Before planning, inspect the most relevant source-of-truth files for the request. Choose from:
 
 - `README.md`
-- `.github/agents/solventum-tester.agent.md`
-- `.github/agents/solventum-dev.agent.md`
-- `.github/agents/solventum-reviewer.agent.md`
+- `.github/agents/Tester.agent.md`
+- `.github/agents/Developer.agent.md`
+- `.github/agents/Reviewer.agent.md`
 - `.github/prompts/scenario-template.prompt.md`
 - `.github/prompts/feature-from-scenario.prompt.md`
 - `.github/prompts/pr-checklist.prompt.md`

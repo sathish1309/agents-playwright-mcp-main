@@ -62,10 +62,9 @@ whatever target the pipeline is configured for.
 Selection is driven by the `BASE_URL` / `TEST_ENV` variables (set in GitHub, or
 overridden per run), never hardcoded in the repo. See `docs/github-setup.md`.
 
-As of the multi-site work, a run also targets a specific brand/site via the `SITE`
-variable (defaulting to `solventum`). `fixtures/test-data/sites.js` (per-site base URLs)
-and `fixtures/test-data/littmann-urls.js` (Littmann's relative paths) are the single
-sources of truth for the multi-site model - never hardcode a site URL or path elsewhere.
+Runs target Techno via the `SITE` variable (defaulting to `techno`).
+`fixtures/test-data/sites.js` is the single source of truth for Techno base URLs - never
+hardcode a site URL elsewhere.
 
 ## Pull requests and review
 
@@ -97,4 +96,4 @@ npm run lint && npm run lint:scenarios
 ```
 
 Framework modifications follow the invariants in
-`.github/agents/solventum-dev.agent.md`.
+`.github/agents/Developer.agent.md`.

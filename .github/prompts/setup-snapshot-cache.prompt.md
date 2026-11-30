@@ -1,5 +1,5 @@
 ---
-description: One-time local setup for the DOM snapshot cache. Run this prompt in @solventum-dev to create the folder structure, update .gitignore, and verify the setup is correct. Every tester runs this once after pulling the updated agents from the repo.
+description: One-time local setup for the DOM snapshot cache. Run this prompt in @Developer to create the folder structure, update .gitignore, and verify the setup is correct. Every tester runs this once after pulling the updated agents from the repo.
 tools:
   - editFiles
   - runCommands
@@ -16,7 +16,7 @@ You are setting up the DOM snapshot cache on this tester's local machine. Follow
 
 ## What this sets up
 
-A local `.dom-snapshots/` folder that the `@solventum-tester` agent uses to cache page snapshots for 7 days, avoiding repeated live browser navigation and reducing Copilot credit consumption by 70–80%.
+A local `.dom-snapshots/` folder that the `@Tester` agent uses to cache page snapshots for 7 days, avoiding repeated live browser navigation and reducing Copilot credit consumption by 70–80%.
 
 ---
 
@@ -56,8 +56,8 @@ If it does not appear in git status, report: **"Step 2 complete — .dom-snapsho
 
 Check that both updated agent files exist in `.github/agents/`:
 
-- `.github/agents/solventum-tester.agent.md`
-- `.github/agents/solventum-reviewer.agent.md`
+- `.github/agents/Tester.agent.md`
+- `.github/agents/Reviewer.agent.md`
 
 Use the `codebase` tool to confirm both files exist. If either is missing, report: **"ERROR: <filename> not found in .github/agents/. Run `git pull` to get the latest agent files."**
 
@@ -73,19 +73,13 @@ Report the following to the tester:
 Setup complete. Your local DOM snapshot cache is ready.
 
 Folder structure created at: .dom-snapshots/
-  stage/solventum/
-  stage/littmann/
-  stage/adobe-learning/
-  prod-public/solventum/
-  prod-public/littmann/
-  prod-public/adobe-learning/
-  qa/solventum/
-  qa/littmann/
-  dev/solventum/
-  dev/littmann/
+  stage/techno/
+  prod-public/techno/
+  qa/techno/
+  dev/techno/
 
 What to do next:
-1. Open Copilot Chat, select @solventum-tester
+1. Open Copilot Chat, select @Tester
 2. Type: refresh all snapshots
    This fetches a fresh snapshot for every page in the framework.
    Do this once now, then every Monday morning.

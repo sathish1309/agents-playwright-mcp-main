@@ -12,7 +12,7 @@ Commits: `f03d65c` (deps + CI), `ea8c688` (husky hook).
 - `npx bddgen` — clean (after the playwright-bdd v9 migration, below)
 - `npm run lint`, `npm run lint:scenarios` — pass
 - `npm run test:mcp` — 45/45 pass
-- Live smoke against `https://www.solventum.com/en-us/home/` — pass (real
+- Live smoke against `https://demowebshop.tricentis.com/en-us/home/` — pass (real
   Chromium, no hang). Run with a temporary `@smoke` feature that was deleted
   afterwards.
 

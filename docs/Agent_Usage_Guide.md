@@ -1,8 +1,8 @@
-# Solventum Copilot Agents — Usage Guide
+# Techno Copilot Agents — Usage Guide
 ## What Changed and What You Need to Do
 
 **Last Updated:** September 9, 2026  
-**Applies To:** All team members using GitHub Copilot in VS Code for Solventum-MarTech automation
+**Applies To:** All team members using GitHub Copilot in VS Code for Techno-MarTech automation
 
 ---
 
@@ -35,7 +35,7 @@ Start a **fresh Copilot Chat session** for each discrete task. Do not use one lo
 
 ---
 
-## For Testers (`@solventum-tester`)
+## For Testers (`@Tester`)
 
 ### What Changed
 The tester agent no longer browses the live website every time you ask it to write a scenario. Instead, it uses a **local DOM snapshot cache** — a saved copy of each page's elements stored on your machine. This avoids fetching the same page repeatedly and significantly reduces credit usage.
@@ -49,7 +49,7 @@ The only new things you need to know:
 
 ### Weekly Refresh — Every Monday Morning
 
-At the start of each sprint week, before writing any new scenarios, open Copilot Chat, select `@solventum-tester`, and type:
+At the start of each sprint week, before writing any new scenarios, open Copilot Chat, select `@Tester`, and type:
 
 ```
 refresh all snapshots
@@ -88,7 +88,7 @@ If a test fails in CI and the error suggests an element was not found, the cache
 refresh snapshot for <page-name>
 ```
 
-Then ask it to regenerate the feature file. If the problem persists after a refresh, switch to `@solventum-dev` for framework-level investigation.
+Then ask it to regenerate the feature file. If the problem persists after a refresh, switch to `@Developer` for framework-level investigation.
 
 ---
 
@@ -102,7 +102,7 @@ Then ask it to regenerate the feature file. If the problem persists after a refr
 
 ---
 
-## For Reviewers (`@solventum-reviewer`)
+## For Reviewers (`@Reviewer`)
 
 ### What Changed
 The reviewer agent now has two review modes — **Full Review** for fresh PRs and **Delta Review** for re-pushed PRs. It determines the mode automatically by reading the PR history. You do not need to tell it which mode to use.
@@ -167,7 +167,7 @@ In a Delta Review, you will see **Skip** for some checklist items. This does NOT
 
 ---
 
-## For Developers (`@solventum-dev`)
+## For Developers (`@Developer`)
 
 ### What Changed
 No changes to the developer agent instructions. Your workflow is identical to before.

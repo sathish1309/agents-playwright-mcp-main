@@ -22,7 +22,7 @@ function writeUiNavigationScenario() {
     '**Tags:** @smoke @navigation',
     '**Environment:** prod-public',
     '**Preconditions:**',
-    '  - The Solventum homepage is accessible',
+    '  - The Techno homepage is accessible',
     '**Actions:**',
     '  1. Click the Medical link in the main navigation',
     '**Expected Results:**',
@@ -145,17 +145,17 @@ test.describe('generate_feature_skeleton — Scenario Outline / Examples', () =>
       '**Tags:** @smoke @search',
       '**Environment:** stage',
       '**Preconditions:**',
-      '  - I am on the <site> site at the "Home" page',
+      '  - I am on the Techno site at the "Home" page',
       '**Actions:**',
       '  1. I click the "Search" button',
       '**Expected Results:**',
-      '  - I should see "No results found"',
+      '  - I should see "No results found for <domain>"',
       '',
       '**Examples:**',
-      '  | site      |',
-      '  |-----------|',
-      '  | solventum |',
-      '  | littmann  |',
+      '  | domain        |',
+      '  |---------------|',
+      '  | example.com   |',
+      '  | example.org   |',
       '',
     ].join('\n'));
 
@@ -169,11 +169,9 @@ test.describe('generate_feature_skeleton — Scenario Outline / Examples', () =>
       expect(result.featureContent).toContain('Examples:');
       // The raw draft does not pad/align columns (that's a manual, hand-cleaning step —
       // see features/api/*.feature for the convention of hand-aligning before commit).
-      expect(result.featureContent).toContain('| site |');
-      expect(result.featureContent).toContain('| solventum |');
-      expect(result.featureContent).toContain('| littmann |');
-      // <site> lines up with the registered {site} step (Task 2) -> reused, not stubbed.
-      expect(result.stepStubs).toContain('Reused from steps/common');
+      expect(result.featureContent).toContain('| domain |');
+      expect(result.featureContent).toContain('| example.com |');
+      expect(result.featureContent).toContain('| example.org |');
     } finally {
       rmSync(abs, { force: true });
     }

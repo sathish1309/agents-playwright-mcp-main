@@ -17,7 +17,7 @@ import { SITES, VALID_SITES } from '../fixtures/test-data/sites.js';
 import { VALID_TAGS } from '../fixtures/test-data/tags.js';
 
 /**
- * Apex hostnames (e.g. "solventum.com") derived from every configured site URL in
+ * Apex hostnames (e.g. "demowebshop.tricentis.com") derived from every configured site URL in
  * fixtures/test-data/sites.js, so the hardcoded-hostname check below never drifts from
  * the actual site registry. A bare hostname literal in scenario prose is just as much a
  * hardcoded-URL smell as a full https:// literal — it bypasses the <site>/<domain>
@@ -95,7 +95,7 @@ export function lint({ dir = 'scenarios' } = {}) {
 
       // Preconditions/Actions/Expected Results text only — excludes Tags/Environment/
       // Test Data/Examples, so placeholder- and hardcoded-value checks below never
-      // false-positive on a legitimate Examples table value (e.g. "solventum.com" as a
+      // false-positive on a legitimate Examples table value (e.g. "demowebshop.tricentis.com" as a
       // <domain> column's data row) or other non-prose section.
       const proseText = ['Preconditions', 'Actions', 'Expected Results']
         .map((s) => block.match(new RegExp(`\\*\\*${s}:\\*\\*([\\s\\S]*?)(?=\\n\\*\\*|$)`))?.[1] ?? '')
@@ -137,7 +137,7 @@ export function lint({ dir = 'scenarios' } = {}) {
       }
 
       // Validate optional **Site:** field - only flagged when present.
-      // Omitting the field defaults to solventum (no error).
+      // Omitting the field defaults to techno (no error).
       const siteMatch = block.match(/\*\*Site:\*\*\s*(\S+)/);
       if (siteMatch) {
         const site = siteMatch[1].trim();
@@ -233,7 +233,7 @@ export function lint({ dir = 'scenarios' } = {}) {
         );
       }
 
-      // Flag a bare site hostname (e.g. "solventum.com", no scheme) in scenario prose —
+      // Flag a bare site hostname (e.g. "demowebshop.tricentis.com", no scheme) in scenario prose —
       // the same hardcoded-value smell as a raw URL above, just without "https://". Only
       // scans Preconditions/Actions/Expected Results (proseText), not the Examples table
       // itself, where a domain value legitimately appears as Scenario Outline data (see

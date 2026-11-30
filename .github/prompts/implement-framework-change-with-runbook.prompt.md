@@ -4,7 +4,7 @@ Use this prompt when you want an AI assistant to implement a change in this repo
 
 ## Prompt
 
-You are implementing a change in the `solventum-playwright-mcp` repository.
+You are implementing a change in the `techno-playwright-mcp` repository.
 
 This is not a generic application repository. It is a Playwright BDD framework with agent, MCP, environment, and validation rules that must be preserved.
 
@@ -47,9 +47,9 @@ Always evaluate whether the requested work affects any of these areas:
 Read the most relevant files before changing anything. Choose from:
 
 - `README.md`
-- `.github/agents/solventum-dev.agent.md`
-- `.github/agents/solventum-tester.agent.md`
-- `.github/agents/solventum-reviewer.agent.md`
+- `.github/agents/Developer.agent.md`
+- `.github/agents/Tester.agent.md`
+- `.github/agents/Reviewer.agent.md`
 - `.github/prompts/scenario-template.prompt.md`
 - `.github/prompts/feature-from-scenario.prompt.md`
 - `.github/prompts/pr-checklist.prompt.md`

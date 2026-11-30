@@ -81,7 +81,7 @@ test.describe('lint-scenarios — hardcoded hostname detection', () => {
       '**Actions:**',
       '  1. Do the thing',
       '**Expected Results:**',
-      '  - The URL contains solventum.com in the path',
+      '  - The URL contains demowebshop.tricentis.com in the path',
       '',
     ].join('\n'));
 
@@ -93,7 +93,7 @@ test.describe('lint-scenarios — hardcoded hostname detection', () => {
     }
   });
 
-  test('a "solventum.com" value in an Examples table data row is NOT flagged (regression guard)', () => {
+  test('a configured hostname in an Examples table data row is NOT flagged (regression guard)', () => {
     writeTmpScenario('hostname-in-examples.md', [
       '# Outline hostname test',
       '',
@@ -109,10 +109,9 @@ test.describe('lint-scenarios — hardcoded hostname detection', () => {
       '  - I should see "Results"',
       '',
       '**Examples:**',
-      '  | site      | domain        |',
-      '  |-----------|---------------|',
-      '  | solventum | solventum.com |',
-      '  | littmann  | littmann.com  |',
+      '  | site   | domain                     |',
+      '  |--------|----------------------------|',
+      '  | techno | demowebshop.tricentis.com |',
       '',
     ].join('\n'));
 

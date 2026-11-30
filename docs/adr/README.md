@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-This directory records framework-level architecture decisions for the Solventum
+This directory records framework-level architecture decisions for the Techno
 Playwright BDD framework. ADRs are intentionally short: they name the decision, the
 context that made it necessary, and the consequences future framework work must respect.
 
