@@ -1,0 +1,106 @@
+name: API Tests
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'scenarios/api/**'
+      - 'features/api/**'
+      - 'steps/api/**'
+      - 'fixtures/test-data/api-services.js'
+      - 'fixtures/test-data/api-test-data/**'
+      - 'fixtures/test-data/environments.js'
+      - 'playwright.config.js'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'scenarios/api/**'
+      - 'features/api/**'
+      - 'steps/api/**'
+      - 'fixtures/test-data/api-services.js'
+      - 'fixtures/test-data/api-test-data/**'
+      - 'fixtures/test-data/environments.js'
+      - 'playwright.config.js'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Select test environment (dev/qa only for now)'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - qa
+permissions:
+  contents: read
+jobs:
+  api:
+    name: API Tests
+    runs-on: arc-martech-dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Lint scenarios
+        run: npm run lint:scenarios
+      - run: npx bddgen
+      - name: Run API tests
+        run: npx playwright test --project=api
+        env:
+          CI: true
+          TEST_ENV: ${{ github.event.inputs.environment || 'dev' }}
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/api
+          PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-report/api/results.json
+          MULESOFT_AEM_CLIENT_ID: ${{ secrets.MULESOFT_AEM_CLIENT_ID }}
+          MULESOFT_AEM_CLIENT_SECRET: ${{ secrets.MULESOFT_AEM_CLIENT_SECRET }}
+          MULESOFT_AEM_APPEND_REMOVE_CLIENT_ID: ${{ secrets.MULESOFT_AEM_APPEND_REMOVE_CLIENT_ID }}
+          MULESOFT_AEM_APPEND_REMOVE_CLIENT_SECRET: ${{ secrets.MULESOFT_AEM_APPEND_REMOVE_CLIENT_SECRET }}
+          ALGOLIA_API_KEY: ${{ secrets.ALGOLIA_API_KEY }}
+          ALGOLIA_TEST_SKU: ${{ secrets.ALGOLIA_TEST_SKU }}
+          OKTA_CLIENT_ID: ${{ secrets.OKTA_CLIENT_ID }}
+          OKTA_CLIENT_SECRET: ${{ secrets.OKTA_CLIENT_SECRET }}
+          AKENEO_CLIENT_ID: ${{ secrets.AKENEO_CLIENT_ID }}
+          AKENEO_CLIENT_SECRET: ${{ secrets.AKENEO_CLIENT_SECRET }}
+          AKENEO_TEST_SKU: ${{ secrets.AKENEO_TEST_SKU }}
+          CDMS_API_KEY: ${{ secrets.CDMS_API_KEY }}
+          DATA_HUB_API_KEY: ${{ secrets.DATA_HUB_API_KEY }}
+          REGULATORY_DB_API_KEY: ${{ secrets.REGULATORY_DB_API_KEY }}
+      - if: always()
+        name: Scrub PII from artifacts
+        run: node scripts/scrub-artifacts.js
+        env:
+          TEST_ENV: ${{ github.event.inputs.environment || 'dev' }}
+      - if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: api-report-${{ github.run_id }}
+          path: playwright-report/
+          retention-days: 7
+      - if: always() && github.event_name != 'pull_request'
+        name: Send email report
+        run: node scripts/send-report-email.js
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          REPORT_EMAIL_FROM: ${{ secrets.REPORT_EMAIL_FROM }}
+          REPORT_EMAIL_TO: ${{ secrets.REPORT_EMAIL_TO }}
+          REPORT_SUITE_NAME: "API Tests"
+          REPORT_RUN_URL: "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          PAGES_URL: ${{ vars.PAGES_URL }}
+      - if: always() && github.event_name != 'pull_request'
+        name: Send Teams summary card
+        run: |
+          if [ -n "$TEAMS_CA_CERT" ]; then
+            printf '%b' "$TEAMS_CA_CERT" > /tmp/teams-ca.pem
+            export TEAMS_CA_CERT_PATH=/tmp/teams-ca.pem
+          fi
+          npm run teams:notify
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          TEAMS_CA_CERT: ${{ secrets.TEAMS_CA_CERT }}
+          REPORT_SUITE_NAME: "API Tests"

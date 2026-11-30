@@ -1,0 +1,48 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+blob-report/
+.playwright-cache/
+playwright/.auth/
+.env
+.env.*
+!.env.example
+*.zip
+.mcp/output/
+.playwright-mcp/
+gh-pages/
+smtp-ca/
+.dom-snapshots/
+
+# Playwright
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/reports/
+
+# playwright-bdd generated test files
+.features-gen/
+
+# browserstack-node-sdk runtime-generated config/log artifacts
+/log/
+local.log
+playwright-browserstack-sdk.config.cjs
+playwright-browserstack-sdk.config.temp.json
+browserstackSetupConfig.json
+
+# Throwaway probe files/dirs created by runbook verification steps (see the
+# `__..probe..__` naming convention in docs/RUNBOOK_AUTHORING_GUIDE.md) -- belt-and-
+# suspenders in case a manual cleanup step is skipped.
+**/__*probe*__*
+.vscode/settings.json
+.vscode/settings.json
+.playwright-mcp/console-2026-07-18T00-05-18-822Z.log
+.playwright-mcp/page-2026-07-18T00-04-14-616Z.yml
+.playwright-mcp/page-2026-07-18T00-05-04-749Z.yml
+.playwright-mcp/page-2026-07-18T00-05-22-955Z.yml
+.playwright-mcp/page-2026-07-18T00-05-34-771Z.yml
+
+docs/superpowers/
+TEAM_SETUP.md

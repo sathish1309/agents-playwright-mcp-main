@@ -1,0 +1,144 @@
+name: Smoke Tests
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Select test environment'
+        required: true
+        default: 'stage'
+        type: choice
+        options:
+          - stage
+          - prod-public
+          - qa
+          - dev
+      api_environment:
+        description: 'Select test environment for API tests'
+        required: false
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - stage
+permissions:
+  contents: read
+jobs:
+  smoke:
+    name: Smoke Tests
+    runs-on: arc-martech-dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Lint scenarios
+        run: npm run lint:scenarios
+      - name: Run MCP tool tests
+        run: npm run test:mcp
+        env:
+          CI: true
+      - name: Run fixture regression tests
+        run: npm run test:fixtures
+        env:
+          CI: true
+      - run: npx bddgen
+      - name: Run functional smoke tests
+        run: npx playwright test --project=functional --grep "@smoke"
+        env:
+          CI: true
+          BASE_URL: ${{ github.event.inputs.environment == 'prod-public' && 'https://www.solventum.com' || github.event.inputs.environment == 'qa' && 'https://qa.solventum.com' || github.event.inputs.environment == 'dev' && 'https://dev.solventum.com' || vars.BASE_URL || 'https://stage.solventum.com' }}
+          TEST_ENV: ${{ github.event.inputs.environment || vars.TEST_ENV || 'stage' }}
+          # Own subfolder so the next step's html reporter (a separate subfolder) can't
+          # clear this run's report — see merge-results.js.
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/functional
+          PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-report/functional/results.json
+      - if: always()
+        name: Run API tests
+        run: npx playwright test --project=api
+        env:
+          CI: true
+          # API tests default to dev, independent of whatever environment the functional
+          # smoke run above targeted. Override via the api_environment dispatch input
+          # (stage is also supported) — never falls back to the functional `environment` input.
+          TEST_ENV: ${{ github.event.inputs.api_environment || 'dev' }}
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/api
+          PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-report/api/results.json
+          MULESOFT_AEM_CLIENT_ID: ${{ secrets.MULESOFT_AEM_CLIENT_ID }}
+          MULESOFT_AEM_CLIENT_SECRET: ${{ secrets.MULESOFT_AEM_CLIENT_SECRET }}
+          MULESOFT_AEM_APPEND_REMOVE_CLIENT_ID: ${{ secrets.MULESOFT_AEM_APPEND_REMOVE_CLIENT_ID }}
+          MULESOFT_AEM_APPEND_REMOVE_CLIENT_SECRET: ${{ secrets.MULESOFT_AEM_APPEND_REMOVE_CLIENT_SECRET }}
+          ALGOLIA_API_KEY: ${{ secrets.ALGOLIA_API_KEY }}
+          ALGOLIA_TEST_SKU: ${{ secrets.ALGOLIA_TEST_SKU }}
+          OKTA_CLIENT_ID: ${{ secrets.OKTA_CLIENT_ID }}
+          OKTA_CLIENT_SECRET: ${{ secrets.OKTA_CLIENT_SECRET }}
+          AKENEO_CLIENT_ID: ${{ secrets.AKENEO_CLIENT_ID }}
+          AKENEO_CLIENT_SECRET: ${{ secrets.AKENEO_CLIENT_SECRET }}
+          AKENEO_TEST_SKU: ${{ secrets.AKENEO_TEST_SKU }}
+          CDMS_API_KEY: ${{ secrets.CDMS_API_KEY }}
+          DATA_HUB_API_KEY: ${{ secrets.DATA_HUB_API_KEY }}
+          REGULATORY_DB_API_KEY: ${{ secrets.REGULATORY_DB_API_KEY }}
+      - if: always()
+        name: List generated test reports
+        run: ls -la playwright-report/functional/results.json playwright-report/api/results.json 2>/dev/null || echo "One or more per-category JSON reports are missing"
+      - if: always()
+        name: Merge functional + API test results
+        run: node scripts/merge-results.js
+      - if: always()
+        name: Scrub PII from artifacts
+        run: node scripts/scrub-artifacts.js
+        env:
+          TEST_ENV: ${{ github.event.inputs.environment || vars.TEST_ENV || 'stage' }}
+      - if: always()
+        name: Record test environment
+        run: mkdir -p playwright-report && echo -n "$TEST_ENV" > playwright-report/environment.txt
+        env:
+          TEST_ENV: ${{ github.event.inputs.environment || vars.TEST_ENV || 'stage' }}
+      - if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: smoke-report-${{ github.run_id }}
+          path: playwright-report/
+          retention-days: 3
+      - if: always() && github.event_name != 'pull_request'
+        name: Send email report
+        run: |
+          if [ -n "$SMTP_CA_CERT" ]; then
+            printf '%b' "$SMTP_CA_CERT" > /tmp/smtp-ca.pem
+            export SMTP_CA_CERT_PATH=/tmp/smtp-ca.pem
+          fi
+          node scripts/send-report-email.js
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SMTP_CA_CERT: ${{ secrets.SMTP_CA_CERT }}
+          REPORT_EMAIL_FROM: ${{ secrets.REPORT_EMAIL_FROM }}
+          REPORT_EMAIL_TO: ${{ vars.REPORT_EMAIL_TO }}
+          REPORT_SUITE_NAME: "Smoke Tests"
+          REPORT_RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          PAGES_URL: ${{ vars.PAGES_URL }}
+      - if: always() && github.event_name != 'pull_request'
+        name: Send Teams summary card
+        run: |
+          if [ -n "$TEAMS_CA_CERT" ]; then
+            printf '%b' "$TEAMS_CA_CERT" > /tmp/teams-ca.pem
+            export TEAMS_CA_CERT_PATH=/tmp/teams-ca.pem
+          fi
+          npm run teams:notify
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          TEAMS_CA_CERT: ${{ secrets.TEAMS_CA_CERT }}
+          REPORT_SUITE_NAME: "Smoke Tests"
+          REPORT_RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          PAGES_URL: ${{ vars.PAGES_URL }}
+

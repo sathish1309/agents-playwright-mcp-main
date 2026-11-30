@@ -1,0 +1,37 @@
+echo "Running pre-commit checks..."
+
+echo "-> ESLint"
+npx eslint . --ext .js --max-warnings 0 || { echo "ESLint errors found."; exit 1; }
+
+echo "-> Scenario linter"
+node scripts/lint-scenarios.js --dir=scenarios || { echo "Scenario lint errors found."; exit 1; }
+
+echo "-> Scenario reuse check"
+node scripts/check-scenario-reuse.js || { echo "Duplicate scenario detected — see errors above."; exit 1; }
+
+echo "-> BDD generation (bddgen)"
+# Compiles every step's Cucumber expression and renders active (non-@skip) features.
+# Catches unbalanced ( ), stray /, or bad { } in step patterns before they reach a test run.
+# Note: while a feature is fully @skip nothing is compiled for it, so this gate only
+# exercises step expressions once at least one scenario in a feature is active.
+npx bddgen test || { echo "bddgen failed — fix feature/step (Cucumber expression) errors before committing."; exit 1; }
+
+echo "-> Snapshot-update guard"
+STAGED_PNGS=$(git diff --cached --name-only | grep "visual-baselines/.*\.png" || true)
+if [ -n "$STAGED_PNGS" ]; then
+  if [ "$ALLOW_SNAPSHOT_UPDATE" != "1" ]; then
+    echo ""
+    echo "ERROR: You are committing PNG baselines from a local run."
+    echo "Baselines MUST be generated inside the official Playwright Docker image."
+    echo "Run: npm run visual:update-baselines"
+    echo ""
+    echo "If you generated these baselines correctly inside Docker and want to"
+    echo "commit them, run: ALLOW_SNAPSHOT_UPDATE=1 git commit ..."
+    echo ""
+    exit 1
+  else
+    echo "WARNING: ALLOW_SNAPSHOT_UPDATE=1 — committing PNG baselines. Ensure Docker was used."
+  fi
+fi
+
+echo "Pre-commit checks passed."

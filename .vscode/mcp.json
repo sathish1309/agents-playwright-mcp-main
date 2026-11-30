@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "solventum-framework": {
+      "command": "node",
+      "args": ["${workspaceFolder}/scripts/mcp/server.js"],
+      "env": {
+        "TEST_ENV": "${env:TEST_ENV}"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    }
+  }
+}

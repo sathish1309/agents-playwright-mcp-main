@@ -1,0 +1,28 @@
+/* Freeze all animations — required for AEM components with CSS transitions */
+*, *::before, *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+/* Hide scrollbars */
+::-webkit-scrollbar { display: none !important; }
+* { scrollbar-width: none !important; }
+/* Hide dynamic content that changes between renders */
+time, .timestamp, [class*="date-"], [class*="-date"], [class*="countdown"] {
+  visibility: hidden !important;
+}
+/* Hide video — Scene7 CDN videos cause render instability */
+video { display: none !important; }
+/* Hide chat/live widgets */
+[class*="chat-"], [class*="livechat"], [id*="livechat"], [id*="chat-widget"] {
+  display: none !important;
+}
+/* Hide Securiti.ai and any consent/cookie banners */
+[id*="consent"], [class*="consent"], [id*="cookie"], [class*="cookie-banner"],
+[id*="securiti"], [class*="securiti"],
+[id*="onetrust"], [class*="onetrust"] {
+  display: none !important;
+}
+/* Font smoothing consistency across OS */
+* { -webkit-font-smoothing: antialiased !important; }

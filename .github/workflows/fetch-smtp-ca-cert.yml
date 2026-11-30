@@ -1,0 +1,43 @@
+name: Fetch SMTP Relay CA Cert (diagnostic, one-off)
+on:
+  workflow_dispatch:
+    inputs:
+      smtp_host:
+        description: 'SMTP relay hostname'
+        required: true
+        default: 'mailserv.3mhealth.com'
+      smtp_port:
+        description: 'SMTP relay port'
+        required: true
+        default: '25'
+permissions:
+  contents: read
+jobs:
+  fetch-cert:
+    name: Extract relay CA chain
+    runs-on: arc-martech-dev
+    steps:
+      - name: Extract certificate chain via STARTTLS
+        run: |
+          set -e
+          HOST="${{ inputs.smtp_host || 'mailserv.3mhealth.com' }}"
+          PORT="${{ inputs.smtp_port || '25' }}"
+          echo | openssl s_client -connect "$HOST:$PORT" -starttls smtp -showcerts 2>/tmp/smtp-tls-debug.log \
+            | awk '/-----BEGIN CERTIFICATE-----/,/-----END CERTIFICATE-----/' > /tmp/smtp-relay-chain.pem
+          if [ ! -s /tmp/smtp-relay-chain.pem ]; then
+            echo "::error::No certificate chain captured, check /tmp/smtp-tls-debug.log below for the handshake failure."
+            cat /tmp/smtp-tls-debug.log
+            exit 1
+          fi
+          echo "--- Captured chain (subject/issuer per cert) ---"
+          csplit -s -z -f /tmp/smtp-cert- /tmp/smtp-relay-chain.pem '/-----BEGIN CERTIFICATE-----/' '{*}'
+          for f in /tmp/smtp-cert-*; do
+            openssl x509 -in "$f" -noout -subject -issuer -fingerprint -sha256
+            echo "---"
+          done
+      - name: Upload chain as artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: smtp-relay-ca-chain
+          path: /tmp/smtp-relay-chain.pem
+          retention-days: 1

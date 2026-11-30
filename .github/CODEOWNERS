@@ -1,0 +1,16 @@
+# Code owners — used by GitHub to auto-request reviews and (optionally) to require
+# code-owner approval on protected branches. See docs/github-setup.md.
+#
+# Framework maintainer: Uday Choudhary (@HKS0BLU); alternate approver: Mat Gookin
+# (@H5YAVTW). See docs/governance.md. These individual handles can be replaced with a
+# single GitHub team handle once a MARTECH QE team exists in the MMMPrivate org.
+
+# Default owner for everything — the whole QE team
+*                       @HKS0BLU @H5YAVTW @HXGAEW2 @H58STGC
+
+# CI/CD and framework config get extra scrutiny — maintainer and alternate only
+/.github/workflows/     @HKS0BLU @H5YAVTW
+/playwright.config.js   @HKS0BLU @H5YAVTW
+/fixtures/              @HKS0BLU @H5YAVTW
+/package.json           @HKS0BLU @H5YAVTW
+/scripts/mcp/           @HKS0BLU @H5YAVTW

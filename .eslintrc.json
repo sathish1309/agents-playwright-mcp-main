@@ -1,0 +1,81 @@
+{
+  "root": true,
+  "env": { "es2022": true, "node": true },
+  "parserOptions": { "ecmaVersion": 2022, "sourceType": "module" },
+  "plugins": ["playwright", "local"],
+  "extends": [
+    "eslint:recommended",
+    "plugin:playwright/recommended"
+  ],
+  "rules": {
+    "playwright/no-wait-for-timeout": "error",
+    "playwright/prefer-web-first-assertions": "error",
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
+    "no-unused-vars": "error",
+    "max-len": ["warn", { "code": 100, "ignoreUrls": true }]
+  },
+  "ignorePatterns": ["node_modules/", ".playwright/", ".features-gen/", "scripts/mcp/tests/", "playwright-report/", "test-results/", "reports/", "visual-baselines/"],
+  "overrides": [
+    {
+      "files": ["scripts/**/*.js"],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
+      "files": ["steps/**/*.js"],
+      "rules": {
+        "playwright/no-standalone-expect": "off"
+      }
+    },
+    {
+      "files": ["steps/**/*.steps.js"],
+      "rules": {
+        "local/no-wrong-chain-import": "error",
+        "local/no-inline-test-data": "error",
+        "local/no-manual-url-assertion": "error",
+        "local/no-swallowed-assertion": "error"
+      }
+    },
+    {
+      "files": ["steps/pages/*.steps.js"],
+      "rules": {
+        "local/no-direct-locator-in-page-steps": "error"
+      }
+    },
+    {
+      "files": [
+        "fixtures/test-data/api-services.js",
+        "fixtures/test-data/divisions.js",
+        "fixtures/test-data/environments.js",
+        "fixtures/test-data/skus.js",
+        "fixtures/index.js",
+        "scripts/mcp/lib/git-helpers.js",
+        "scripts/mcp/lib/step-catalog.js",
+        "scripts/mcp/tools/check-baseline-origin.js",
+        "scripts/mcp/tools/check-securiti-consent.js",
+        "scripts/mcp/tools/generate-feature-skeleton.js",
+        "scripts/mcp/tools/lint-scenario.js",
+        "scripts/mcp/tools/lookup-division.js",
+        "scripts/mcp/tools/lookup-test-data.js",
+        "scripts/mcp/tools/match-scenario-steps.js",
+        "scripts/mcp/tools/scan-pii-patterns.js",
+        "scripts/mcp/tools/summarise-results-json.js",
+        "scripts/mcp/tools/validate-environment.js",
+        "scripts/build-report-index.js",
+        "scripts/lint-scenarios.js",
+        "scripts/pii-patterns.js",
+        "scripts/scrub-artifacts.js",
+        "scripts/send-report-email.js",
+        "steps/api/algolia.steps.js",
+        "steps/api/apikey.steps.js",
+        "steps/api/okta.steps.js",
+        "steps/api/response.steps.js",
+        "steps/visual.steps.js"
+      ],
+      "rules": {
+        "max-len": "off"
+      }
+    }
+  ]
+}

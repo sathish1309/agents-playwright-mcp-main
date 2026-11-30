@@ -1,0 +1,95 @@
+name: Publish GitHub Pages
+on:
+  workflow_run:
+    workflows: ["Regression Tests", "Smoke Tests", "Visual Regression Tests"]
+    types: [completed]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event.workflow_run.event != 'pull_request'
+    runs-on: arc-martech-dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Clean stale report artifacts from a previous job
+        # arc-martech-dev is a persistent self-hosted runner and playwright-report/ is
+        # gitignored, so actions/checkout never touches it — without this, a failed or
+        # partial download below could silently reuse a PREVIOUS job's leftover
+        # playwright-report/ (wrong run, wrong workflow, or missing functional/api
+        # subfolders), producing mismatched stats or a broken report link.
+        run: rm -rf playwright-report
+      - name: Download report artifact
+        uses: dawidd6/action-download-artifact@09f2f74827fd3a8607589e5ad7f9398816f540fe # v3.1.4
+        with:
+          run_id: ${{ github.event.workflow_run.id }}
+          name: .*-report-${{ github.event.workflow_run.id }}
+          name_is_regexp: true
+          path: playwright-report/
+        continue-on-error: true
+      - name: Flatten downloaded artifact
+        # dawidd6/action-download-artifact extracts each matched artifact into its own
+        # subfolder (named after the artifact) under `path`, rather than directly into it.
+        run: |
+          subdir=$(find playwright-report -mindepth 1 -maxdepth 1 -type d 2>/dev/null | head -n1)
+          if [ -n "$subdir" ]; then
+            shopt -s dotglob
+            mv "$subdir"/* playwright-report/
+            rmdir "$subdir"
+          fi
+      - name: Verify report artifact was downloaded
+        run: |
+          if [ ! -f playwright-report/results.json ]; then
+            echo "::error::${{ github.event.workflow_run.name }} report artifact missing or empty (download failed). Refusing to publish a stale Pages index."
+            exit 1
+          fi
+          echo "Downloaded report contents:"
+          ls -la playwright-report/
+      - name: Checkout existing gh-pages content
+        # Without this, build-report-index.js only ever sees the run it just created,
+        # since ./gh-pages starts empty each job — history/day-aggregation would collapse
+        # to "last 1" every time. continue-on-error covers the very first publish, before
+        # the gh-pages branch exists.
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages
+        continue-on-error: true
+      - run: npm ci
+      - name: Build GitHub Pages index
+        run: |
+          WORKFLOW_NAME="${{ github.event.workflow_run.name }}"
+          RUN_ID="${{ github.event.workflow_run.id }}"
+          if [ "$WORKFLOW_NAME" = "Regression Tests" ] || [ "$WORKFLOW_NAME" = "Smoke Tests" ]; then
+            # These two workflows run functional + API tests in one job (see
+            # merge-results.js) — publish them as two separate rows, each linking to
+            # its own standalone HTML report, instead of one row mixing both. Run both
+            # even if one fails (set +e) so a problem with one category never silently
+            # hides the other row.
+            set +e
+            node scripts/build-report-index.js --suite="$WORKFLOW_NAME" --run-id="$RUN_ID" --category=functional --report-subdir=functional
+            rc1=$?
+            node scripts/build-report-index.js --suite="$WORKFLOW_NAME - API" --run-id="$RUN_ID" --category=api --report-subdir=api
+            rc2=$?
+            set -e
+            if [ $rc1 -ne 0 ] || [ $rc2 -ne 0 ]; then
+              echo "::error::build-report-index.js failed (functional exit=$rc1, api exit=$rc2)"
+              exit 1
+            fi
+          else
+            node scripts/build-report-index.js --suite="$WORKFLOW_NAME" --run-id="$RUN_ID"
+          fi
+        env:
+          PAGES_URL: ${{ vars.PAGES_URL }}
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./gh-pages
+          keep_files: true

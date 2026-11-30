@@ -1,0 +1,25 @@
+# Dependabot configuration -- opens automated PRs for dependency updates.
+version: 2
+updates:
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    labels:
+      - 'dependencies'
+      - 'automated'
+    reviewers:
+      - '@HKS0BLU'
+    assignees:
+      - '@HKS0BLU'
+  - package-ecosystem: 'npm'
+    directory: '/scripts/lint'
+    schedule:
+      interval: 'weekly'
+    labels:
+      - 'dependencies'
+      - 'automated'
+    reviewers:
+      - '@HKS0BLU'
+    assignees:
+      - '@HKS0BLU'

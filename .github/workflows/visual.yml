@@ -1,0 +1,95 @@
+name: Visual Regression Tests
+on:
+  push:
+    branches: [develop, main]
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Select test environment'
+        required: false
+        default: 'stage'
+        type: choice
+        options:
+          - stage
+          - prod-public
+          - qa
+          - dev
+permissions:
+  contents: read
+jobs:
+  visual:
+    name: Visual Regression
+    runs-on: arc-martech-dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - run: npx bddgen
+      - run: npx playwright test --project=visual --project=visual-mobile --grep @visual-smoke
+        env:
+          CI: true
+          BASE_URL: ${{ github.event.inputs.environment == 'prod-public' && 'https://www.solventum.com' || github.event.inputs.environment == 'qa' && 'https://qa.solventum.com' || github.event.inputs.environment == 'dev' && 'https://dev.solventum.com' || vars.BASE_URL || 'https://stage.solventum.com' }}
+          TEST_ENV: ${{ github.event.inputs.environment || vars.TEST_ENV || 'stage' }}
+        # continue-on-error: true has been replaced with a repo variable.
+        # To suppress visual failures during baseline stabilisation period (first 4 weeks):
+        #   GitHub → Settings → Variables → Actions → Set VISUAL_SOFT_FAIL=true
+        # After 4 weeks of stable baselines, unset VISUAL_SOFT_FAIL (defaults to false = strict).
+        continue-on-error: ${{ vars.VISUAL_SOFT_FAIL == 'true' }}
+      - if: always()
+        name: Scrub PII from artifacts
+        run: node scripts/scrub-artifacts.js
+        env:
+          TEST_ENV: ${{ github.event.inputs.environment || vars.TEST_ENV || 'stage' }}
+      - if: always()
+        name: Record test environment
+        run: mkdir -p playwright-report && echo -n "$TEST_ENV" > playwright-report/environment.txt
+        env:
+          TEST_ENV: ${{ github.event.inputs.environment || vars.TEST_ENV || 'stage' }}
+      - if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: visual-report-${{ github.run_id }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+      - if: always()
+        name: Send email report
+        run: |
+          if [ -n "$SMTP_CA_CERT" ]; then
+            printf '%b' "$SMTP_CA_CERT" > /tmp/smtp-ca.pem
+            export SMTP_CA_CERT_PATH=/tmp/smtp-ca.pem
+          fi
+          node scripts/send-report-email.js
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SMTP_CA_CERT: ${{ secrets.SMTP_CA_CERT }}
+          REPORT_EMAIL_FROM: ${{ secrets.REPORT_EMAIL_FROM }}
+          REPORT_EMAIL_TO: ${{ vars.REPORT_EMAIL_TO }}
+          REPORT_SUITE_NAME: "Visual Regression Tests"
+          REPORT_RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          PAGES_URL: ${{ vars.PAGES_URL }}
+      - if: always()
+        name: Send Teams summary card
+        run: |
+          if [ -n "$TEAMS_CA_CERT" ]; then
+            printf '%b' "$TEAMS_CA_CERT" > /tmp/teams-ca.pem
+            export TEAMS_CA_CERT_PATH=/tmp/teams-ca.pem
+          fi
+          npm run teams:notify
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          TEAMS_CA_CERT: ${{ secrets.TEAMS_CA_CERT }}
+          REPORT_SUITE_NAME: "Visual Regression Tests"
+          REPORT_RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          PAGES_URL: ${{ vars.PAGES_URL }}
+

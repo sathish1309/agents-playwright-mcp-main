@@ -1,0 +1,2 @@
+﻿sku,product_name,environment_availability,division,source_system,supplied_by,date_added_last_verified
+EXAMPLE-SKU-001,Example product (delete this row before real ingest),"prod-public,stage",Medical,Akeneo,Example Supplier Contact,2026-08-31

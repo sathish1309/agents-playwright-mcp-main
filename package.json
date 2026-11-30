@@ -1,0 +1,63 @@
+{
+  "name": "solventum-playwright-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "lint": "eslint . --ext .js --max-warnings 0",
+    "lint:scenarios": "node scripts/lint-scenarios.js --dir=scenarios",
+    "test:lint-rules": "node scripts/lint/tests/no-direct-locator-in-page-steps.test.js",
+    "bddgen": "bddgen",
+    "test:api": "node scripts/run-api-suite.js",
+    "test:smoke": "node scripts/run-multi-site-suite.js smoke",
+    "test:regression": "node scripts/run-multi-site-suite.js regression",
+    "test:adl011": "npx bddgen && npx playwright test --config=playwright.devtools.config.js --project=devtools --workers=1 --grep \"PLP product link click emits\"",
+    "test:tag-validation:headed": "npx bddgen && npx playwright test --config=playwright.devtools.config.js --project=devtools --headed --workers=1 --grep @tag-validation",
+    "test:a11y": "npx bddgen && npx playwright test --project=functional --grep \"@accessibility\"",
+    "test:visual": "node scripts/run-multi-site-suite.js visual",
+    "visual:update-baselines": "bash scripts/update-baselines.sh",
+    "scrub-artifacts": "node scripts/scrub-artifacts.js",
+    "build-report-index": "node scripts/build-report-index.js",
+    "prepare": "husky",
+    "mcp:dev": "node scripts/mcp/server.js",
+    "mcp:inspect": "npx @modelcontextprotocol/inspector node scripts/mcp/server.js",
+    "test:mcp": "npx playwright test --config=scripts/mcp/tests/playwright.mcp.config.js --reporter=list",
+    "test:fixtures": "playwright test --config=fixtures/tests/playwright.fixtures.config.js",
+    "teams:notify": "node --use-system-ca scripts/execution-summary.js && node --use-system-ca scripts/sendToTeams.js",
+    "postinstall": "npm update browserstack-node-sdk",
+    "lint:scenarios-browserstack": "browserstack-node-sdk node scripts/lint-scenarios.js --dir=scenarios",
+    "test:lint-rules-browserstack": "browserstack-node-sdk node scripts/lint/tests/no-direct-locator-in-page-steps.test.js",
+    "test:api-browserstack": "browserstack-node-sdk node scripts/run-api-suite.js",
+    "test:browserstack": "node scripts/run-multi-site-suite.js smoke --browserstack",
+    "scrub-artifacts-browserstack": "browserstack-node-sdk node scripts/scrub-artifacts.js",
+    "build-report-index-browserstack": "browserstack-node-sdk node scripts/build-report-index.js",
+    "mcp:dev-browserstack": "browserstack-node-sdk node scripts/mcp/server.js",
+    "mcp:inspect-browserstack": "npx @modelcontextprotocol/inspector browserstack-node-sdk node scripts/mcp/server.js",
+    "teams:notify-browserstack": "browserstack-node-sdk node --use-system-ca scripts/execution-summary.js && node --use-system-ca scripts/sendToTeams.js",
+    "test:tag-validation:headed-browserstack": "npx bddgen && npx browserstack-node-sdk playwright test --config=playwright.devtools.config.js --project=functional --headed --workers=1 --grep @tag-validation",
+    "test:a11y-browserstack": "npx bddgen && npx browserstack-node-sdk playwright test --project=functional --grep \"@accessibility\"",
+    "test:mcp-browserstack": "npx browserstack-node-sdk playwright test --config=scripts/mcp/tests/playwright.mcp.config.js --reporter=list",
+    "test:fixtures-browserstack": "browserstack-node-sdk playwright test --config=fixtures/tests/playwright.fixtures.config.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "axios": "^1.18.1",
+    "dotenv": "^17.4.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.12.1",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^24.13.2",
+    "browserstack-node-sdk": "^1.68.0",
+    "eslint": "^8.57.1",
+    "eslint-plugin-local": "file:scripts/lint",
+    "eslint-plugin-playwright": "^2.10.4",
+    "husky": "^9.0.0",
+    "jszip": "^3.10.1",
+    "nodemailer": "^9.0.3",
+    "playwright-bdd": "^9.2.0"
+  }
+}

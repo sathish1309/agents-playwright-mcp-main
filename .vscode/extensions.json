@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "GitHub.copilot",
+    "GitHub.copilot-chat",
+    "ms-playwright.playwright",
+    "dbaeumer.vscode-eslint",
+    "CucumberOpen.cucumber-official",
+    "hediet.vscode-drawio",
+    "GitHub.vscode-github-actions",
+    "redhat.vscode-yaml",
+    "streetsidesoftware.code-spell-checker",
+    "EditorConfig.EditorConfig"
+  ]
+}

@@ -1,0 +1,82 @@
+﻿name: BrowserStack UI Tests
+on:
+  workflow_dispatch: {}
+  #schedule:
+    # Nightly, off peak. Adjust or remove if BrowserStack UI runs should be manual-only.
+    #- cron: '0 9 * * *'
+permissions:
+  contents: read
+jobs:
+  browserstack:
+    name: BrowserStack UI Tests (Mac Safari)
+    # Must run on a runner already inside the Solventum network: BrowserStack Local
+    # needs direct access to stage.solventum.com/stage.littmann.com to tunnel them (see
+    # browserstack.yml browserStackLocalOptions.only). A GitHub-hosted runner cannot
+    # reach those hosts at all.
+    runs-on: arc-martech-dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Lint scenarios
+        run: npm run lint:scenarios
+      - name: Run @browser-stack UI scenarios on BrowserStack (Mac Safari)
+        run: npm run test:browserstack
+        env:
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+      - if: always()
+        name: Fetch BrowserStack public report URL
+        run: node scripts/browserstack-public-url.js
+        env:
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+      - if: always()
+        name: Scrub PII from artifacts
+        run: node scripts/scrub-artifacts.js
+        env:
+          TEST_ENV: stage
+      - if: always()
+        name: Record test environment
+        run: mkdir -p playwright-report && echo -n "stage" > playwright-report/environment.txt
+      - if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: browserstack-report-${{ github.run_id }}
+          path: playwright-report/
+          retention-days: 3
+      - if: always() && github.event_name != 'pull_request'
+        name: Send email report
+        run: |
+          if [ -n "$SMTP_CA_CERT" ]; then
+            printf '%b' "$SMTP_CA_CERT" > /tmp/smtp-ca.pem
+            export SMTP_CA_CERT_PATH=/tmp/smtp-ca.pem
+          fi
+          node scripts/send-report-email.js
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SMTP_CA_CERT: ${{ secrets.SMTP_CA_CERT }}
+          REPORT_EMAIL_FROM: ${{ secrets.REPORT_EMAIL_FROM }}
+          REPORT_EMAIL_TO: ${{ vars.REPORT_EMAIL_TO }}
+          REPORT_SUITE_NAME: "BrowserStack UI Tests"
+          BROWSERSTACK_PUBLIC_URLS: ${{ env.BROWSERSTACK_PUBLIC_URLS }}
+      - if: always() && github.event_name != 'pull_request'
+        name: Send Teams summary card
+        run: |
+          if [ -n "$TEAMS_CA_CERT" ]; then
+            printf '%b' "$TEAMS_CA_CERT" > /tmp/teams-ca.pem
+            export TEAMS_CA_CERT_PATH=/tmp/teams-ca.pem
+          fi
+          npm run teams:notify
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          TEAMS_CA_CERT: ${{ secrets.TEAMS_CA_CERT }}
+          REPORT_SUITE_NAME: "BrowserStack UI Tests"
+          BROWSERSTACK_PUBLIC_URLS: ${{ env.BROWSERSTACK_PUBLIC_URLS }}
