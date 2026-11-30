@@ -44,9 +44,9 @@ export default defineConfig({
       ],
   use: {
     baseURL: process.env.BASE_URL ?? currentEnv.baseUrl,
-    screenshot: currentEnv.capturePolicy.screenshot,
-    trace: currentEnv.capturePolicy.trace,
-    video: currentEnv.capturePolicy.video,
+    screenshot: currentEnv.capturePolicy?.screenshot ?? 'only-on-failure',
+    trace: currentEnv.capturePolicy?.trace ?? 'retain-on-failure',
+    video: currentEnv.capturePolicy?.video ?? 'off',
     actionTimeout: isBrowserStackRun ? 45_000 : 30_000,
     navigationTimeout: isBrowserStackRun ? 90_000 : 60_000,
   },
