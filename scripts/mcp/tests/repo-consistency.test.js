@@ -40,7 +40,7 @@ test.describe('repo consistency checks', () => {
   });
 
   test('active prompt guidance treats dev like qa and stage for data discipline', () => {
-    const testerAgent = read('.github/agents/solventum-tester.agent.md');
+    const testerAgent = read('.github/agents/Tester.agent.md');
     const reviewPrompt = read('.github/prompts/review-framework-pr.prompt.md');
     const planningPrompt = read('.github/prompts/planning-framework-change.prompt.md');
     const runbookPrompt = read('.github/prompts/implement-framework-change-with-runbook.prompt.md');

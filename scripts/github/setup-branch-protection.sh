@@ -4,7 +4,7 @@
 # Run in the client GitHub environment with `gh` authenticated (repo admin).
 #
 #   ./scripts/github/setup-branch-protection.sh
-#   OWNER_REPO="your-org/solventum-playwright-mcp" ./scripts/github/setup-branch-protection.sh
+#   OWNER_REPO="your-org/techno-playwright-mcp" ./scripts/github/setup-branch-protection.sh
 #   STATUS_CHECKS="Smoke Tests;Lint" ./scripts/github/setup-branch-protection.sh
 #
 # Policy applied to each branch:

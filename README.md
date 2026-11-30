@@ -1,6 +1,6 @@
-# Solventum Playwright BDD Framework (v6)
+# Techno Playwright BDD Framework (v6)
 
-AI-assisted, behaviour-driven end-to-end testing for **solventum.com** and partner sites
+AI-assisted, behaviour-driven end-to-end testing for **demowebshop.tricentis.com** and partner sites
 (e.g. Littmann). Non-technical
 testers describe what they want to test in plain English; AI agents (GitHub Copilot,
 Claude Code, or Sophie) turn that into runnable [Playwright](https://playwright.dev) tests
@@ -10,10 +10,10 @@ Model Context Protocol (MCP) server that enforces the framework's rules.
 ## The three layers
 
 1. **Authoring** — testers write plain-English scenarios as Markdown in `scenarios/`
-   using the v5.1 structured template (scaffolded by the `@solventum-tester` agent and
+   using the v5.1 structured template (scaffolded by the `@Tester` agent and
    `.github/prompts/scenario-template.prompt.md`).
 2. **Agents + MCP** — role-scoped agents in `.github/agents/` call the
-   `solventum-framework` MCP server (`scripts/mcp/`), which lints scenarios, looks up
+   `techno-framework` MCP server (`scripts/mcp/`), which lints scenarios, looks up
    test data, scans for PII, and generates Gherkin `.feature` files + step stubs. The
    server validates every input in Node — it is the real enforcement boundary, not the LLM.
    See [`scripts/mcp/README.md`](scripts/mcp/README.md) for the MCP tool inventory and
@@ -27,9 +27,9 @@ Model Context Protocol (MCP) server that enforces the framework's rules.
 
 | You are… | Start here |
 |---|---|
-| A **tester / BA / SME / product owner** | the `@solventum-tester` agent (`.github/agents/solventum-tester.agent.md`) |
-| A **framework developer** | `.github/agents/solventum-dev.agent.md` |
-| A **reviewer / team lead** | `.github/agents/solventum-reviewer.agent.md` + `.github/prompts/pr-checklist.prompt.md` |
+| A **tester / BA / SME / product owner** | the `@Tester` agent (`.github/agents/Tester.agent.md`) |
+| A **framework developer** | `.github/agents/Developer.agent.md` |
+| A **reviewer / team lead** | `.github/agents/Reviewer.agent.md` + `.github/prompts/pr-checklist.prompt.md` |
 
 > **Onboarding / training material** (how-to guides, scenario walkthroughs, architecture
 > narrative, diagrams) is maintained **outside this repository** so it can evolve
@@ -73,7 +73,7 @@ picks the brand/site. Both are optional - omitting either falls back to its defa
 | Var | Options | Default |
 |---|---|---|
 | `TEST_ENV` | `prod-public`, `dev`, `qa`, `stage` | `stage` |
-| `SITE` | `solventum`, `littmann`, `adobe-learning` | `solventum` |
+| `SITE` | `techno` | `techno` |
 
 `TEST_ENV` selects Publish-facing or public delivery routes only; AEM Author-tier
 automation is intentionally out of scope for this framework.
@@ -86,15 +86,15 @@ automation is intentionally out of scope for this framework.
 | `stage` | Stage Publish-facing route | Auth required |
 
 ```bash
-npx playwright test                                # solventum, stage
-SITE=littmann TEST_ENV=qa npx playwright test       # littmann, qa
-TEST_ENV=stage npx playwright test                  # solventum, stage
+npx playwright test                                # techno, stage
+SITE=techno TEST_ENV=qa npx playwright test         # techno, qa
+TEST_ENV=stage npx playwright test                  # techno, stage
 ```
 
 `npm run test:smoke`, `npm run test:regression`, and `npm run test:visual` iterate every
 multi-env site (`MULTI_ENV_SITES` in `fixtures/test-data/sites.js`) automatically via
 `scripts/run-multi-site-suite.js` - you don't need to set `SITE` yourself to cover
-Solventum and Littmann in one command.
+Techno and Littmann in one command.
 
 ## Key npm scripts
 
@@ -126,7 +126,7 @@ docs/             Framework docs - glossary, FAQ, prompt library, runbook author
 ## IDE setup
 
 Open the repo in VS Code and accept the **recommended extensions** prompt
-(`.vscode/extensions.json`). The `solventum-framework` MCP server starts automatically
+(`.vscode/extensions.json`). The `techno-framework` MCP server starts automatically
 via `.vscode/mcp.json`. Claude Code / Sophie users register the server per `CLAUDE.md`
 (note: a different config schema than `.vscode/mcp.json`).
 
@@ -161,4 +161,4 @@ To write or amend a runbook, follow `docs/RUNBOOK_AUTHORING_GUIDE.md`.
 Branch off `develop` and keep changes scoped. The Husky pre-commit hook runs ESLint and the
 scenario linter and blocks PNG baselines committed outside Docker, so run
 `npm run lint && npm run lint:scenarios` before pushing. Framework modifications follow the
-invariants in `.github/agents/solventum-dev.agent.md`.
+invariants in `.github/agents/Developer.agent.md`.

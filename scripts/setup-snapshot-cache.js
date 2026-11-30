@@ -2,7 +2,7 @@
 /**
  * setup-snapshot-cache.js
  *
- * One-time local setup for the DOM snapshot cache used by @solventum-tester.
+ * One-time local setup for the DOM snapshot cache used by @Tester.
  * Creates the .dom-snapshots/ folder structure and verifies .gitignore.
  *
  * Usage:
@@ -22,21 +22,15 @@ const GITIGNORE_MARKER = '.dom-snapshots/';
 
 // All environment/site combinations to create
 const FOLDERS = [
-  'stage/solventum',
-  'stage/littmann',
-  'stage/adobe-learning',
-  'prod-public/solventum',
-  'prod-public/littmann',
-  'prod-public/adobe-learning',
-  'qa/solventum',
-  'qa/littmann',
-  'dev/solventum',
-  'dev/littmann',
+  'stage/techno',
+  'prod-public/techno',
+  'qa/techno',
+  'dev/techno',
 ];
 
 let errors = 0;
 
-console.log('\n=== Solventum DOM Snapshot Cache Setup ===\n');
+console.log('\n=== Techno DOM Snapshot Cache Setup ===\n');
 
 // Step 1 — Create folder structure
 console.log('Creating .dom-snapshots/ folder structure...');
@@ -71,7 +65,7 @@ if (errors === 0) {
   console.log('Setup complete.\n');
   console.log('Next steps:');
   console.log('  1. Open Copilot Chat in VS Code');
-  console.log('  2. Select @solventum-tester');
+  console.log('  2. Select @Tester');
   console.log('  3. Type: refresh all snapshots');
   console.log('     (Do this now, then every Monday morning)\n');
 } else {

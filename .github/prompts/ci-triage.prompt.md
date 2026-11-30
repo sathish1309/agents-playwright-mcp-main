@@ -1,6 +1,6 @@
 # CI Failure Triage
 
-Use with `@solventum-reviewer` or `@solventum-dev` after a failed regression run.
+Use with `@Reviewer` or `@Developer` after a failed regression run.
 
 ## Prompt
 

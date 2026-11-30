@@ -1,4 +1,4 @@
-# Copilot Instructions -- Solventum Playwright BDD Framework
+# Copilot Instructions -- Techno Playwright BDD Framework
 
 This file is auto-included by GitHub Copilot Chat in **every** chat in this repository,
 even before a user picks an agent from the agent picker. Keep it short -- it is a safety
@@ -8,7 +8,7 @@ net, not a replacement for the agent personas or prompt library below.
 
 1. **Authoring** -- plain-English scenario Markdown in `scenarios/`
 2. **Agents + MCP** -- role-scoped agents in `.github/agents/` and validation/generation
-   tools in the `solventum-framework` MCP server (`scripts/mcp/`)
+   tools in the `techno-framework` MCP server (`scripts/mcp/`)
 3. **Execution** -- generated `.feature` files, step definitions, fixtures, and
    Playwright/CI execution
 
@@ -19,9 +19,9 @@ it were one.
 
 | You are | Use this agent |
 |---|---|
-| A tester / BA / SME / product owner | `@solventum-tester` (`.github/agents/solventum-tester.agent.md`) |
-| A framework developer | `@solventum-dev` (`.github/agents/solventum-dev.agent.md`) |
-| A reviewer / team lead | `@solventum-reviewer` (`.github/agents/solventum-reviewer.agent.md`) |
+| A tester / BA / SME / product owner | `@Tester` (`.github/agents/Tester.agent.md`) |
+| A framework developer | `@Developer` (`.github/agents/Developer.agent.md`) |
+| A reviewer / team lead | `@Reviewer` (`.github/agents/Reviewer.agent.md`) |
 
 If no agent is selected yet, ask which role applies before editing files -- the three
 agents have different, non-overlapping write permissions (see the hard-rules snapshot

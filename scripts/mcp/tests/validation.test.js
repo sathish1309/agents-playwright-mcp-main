@@ -37,21 +37,21 @@ test.describe('MCP Tool Validation — rejection cases', () => {
     expect(result.code).toBe('INVALID_INPUT');
   });
 
-  test('validate_environment: unknown site returns valid=false with advice', async () => {
-    const result = await validateEnvironment({ env: 'prod-public', site: 'unknown-brand' });
+  test('validate_environment: removed site returns valid=false with advice', async () => {
+    const result = await validateEnvironment({ env: 'prod-public', site: 'littmann' });
     expect(result.valid).toBe(false);
     expect(result.advice).toContain('Unknown site');
-    expect(result.advice).toContain('solventum');
+    expect(result.advice).toContain('techno');
   });
 
   test('validate_environment: valid site + valid env returns config with site baseUrl', async () => {
-    const result = await validateEnvironment({ env: 'prod-public', site: 'littmann' });
+    const result = await validateEnvironment({ env: 'prod-public', site: 'techno' });
     expect(result.valid).toBe(true);
-    expect(result.config.baseUrl).toContain('littmann.com');
+    expect(result.config.baseUrl).toBe('https://demowebshop.tricentis.com');
   });
 
   test('validate_environment: valid site + unknown env returns valid=false', async () => {
-    const result = await validateEnvironment({ env: 'production', site: 'littmann' });
+    const result = await validateEnvironment({ env: 'production', site: 'techno' });
     expect(result.valid).toBe(false);
     expect(result.advice).toContain('prod-public');
   });
@@ -80,8 +80,7 @@ test.describe('MCP Tool Validation — rejection cases', () => {
 
   test('lookup_test_data: sites category returns VALID_SITES array', async () => {
     const result = await lookupTestData({ category: 'sites' });
-    expect(result.data.VALID_SITES).toContain('solventum');
-    expect(result.data.VALID_SITES).toContain('littmann');
+    expect(result.data.VALID_SITES).toEqual(['techno']);
   });
 
   test('lookup_test_data: littmann-urls category returns LITTMANN_PAGE_LABELS', async () => {
@@ -147,8 +146,8 @@ test.describe('MCP Tool Validation — rejection cases', () => {
   });
 
   test('suggest_scenario_template: site param adds Site field to template', async () => {
-    const result = await suggestScenarioTemplate({ topic: 'test littmann', site: 'littmann' });
-    expect(result.template).toContain('**Site:** littmann');
+    const result = await suggestScenarioTemplate({ topic: 'test Techno', site: 'techno' });
+    expect(result.template).toContain('**Site:** techno');
   });
 
   test('check_securiti_consent: path traversal rejected', async () => {

@@ -1,10 +1,10 @@
 # Review a Framework PR
 
-Use this prompt when you want an AI assistant to review a branch or PR against Solventum Playwright BDD framework invariants.
+Use this prompt when you want an AI assistant to review a branch or PR against Techno Playwright BDD framework invariants.
 
 ## Prompt
 
-You are reviewing a PR or branch for the `solventum-playwright-mcp` repository.
+You are reviewing a PR or branch for the `techno-playwright-mcp` repository.
 
 This is a read-only review. Do not write files. Do not fix the PR. Assess the changes against framework invariants and provide a reviewer-ready result.
 

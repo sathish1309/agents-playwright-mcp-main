@@ -129,7 +129,7 @@ defineParameterType({
 
 ## Multi-site test data
 
-Page/URL data is per-site, not global. `urls.js` is Solventum's; `littmann-urls.js` is
+Page/URL data is per-site, not global. `urls.js` is Techno's; `littmann-urls.js` is
 Littmann's - they mirror the same shape (a `*_URLS` object, a `*_PAGE_LABELS` map, a
 `resolve*PageUrl()` function) but are never merged into one file, because each site's
 page/nav structure is independent (Littmann has no division model). The label-based
@@ -172,7 +172,7 @@ For a real-repo example of `page.evaluate()` with a browser global, see
 
 Cucumber expressions treat `()`, `{}`, and a few other characters as pattern syntax, not
 literal text. Writing a bare, unquoted domain or value directly into a Given/When/Then
-line — e.g. `Then the application remains on the Solventum domain (www.solventum.com)` —
+line — e.g. `Then the application remains on the Techno domain (www.demowebshop.tricentis.com)` —
 will fail to match at runtime because playwright-bdd treats the parentheses as an
 optional-text group, not literal characters.
 

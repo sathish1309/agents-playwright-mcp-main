@@ -25,11 +25,11 @@ test.describe('parseScenarios — Examples table (Scenario Outline)', () => {
   });
 
   test('a well-formed single-column table is parsed into headers + rows', () => {
-    const content = `${BASE}\n**Examples:**\n  | site      |\n  |-----------|\n  | solventum |\n  | littmann  |\n`;
+    const content = `${BASE}\n**Examples:**\n  | site      |\n  |-----------|\n  | techno |\n  | littmann  |\n`;
     const [scenario] = parseScenarios(content);
     expect(scenario.isOutline).toBe(true);
     expect(scenario.examplesHeaders).toEqual(['site']);
-    expect(scenario.examplesRows).toEqual([['solventum'], ['littmann']]);
+    expect(scenario.examplesRows).toEqual([['techno'], ['littmann']]);
   });
 
   test('a multi-column table is parsed with rows in column order', () => {
@@ -37,21 +37,21 @@ test.describe('parseScenarios — Examples table (Scenario Outline)', () => {
       `${BASE}\n**Examples:**\n` +
       '  | site      | domain        |\n' +
       '  |-----------|---------------|\n' +
-      '  | solventum | solventum.com |\n' +
+      '  | techno | demowebshop.tricentis.com |\n' +
       '  | littmann  | littmann.com  |\n';
     const [scenario] = parseScenarios(content);
     expect(scenario.examplesHeaders).toEqual(['site', 'domain']);
     expect(scenario.examplesRows).toEqual([
-      ['solventum', 'solventum.com'],
+      ['techno', 'demowebshop.tricentis.com'],
       ['littmann', 'littmann.com'],
     ]);
   });
 
   test('a table with no separator row (header + data only) still parses correctly', () => {
-    const content = `${BASE}\n**Examples:**\n  | site      |\n  | solventum |\n`;
+    const content = `${BASE}\n**Examples:**\n  | site      |\n  | techno |\n`;
     const [scenario] = parseScenarios(content);
     expect(scenario.examplesHeaders).toEqual(['site']);
-    expect(scenario.examplesRows).toEqual([['solventum']]);
+    expect(scenario.examplesRows).toEqual([['techno']]);
   });
 
   test('a header-only table (no data rows) yields an empty rows array, not a crash', () => {

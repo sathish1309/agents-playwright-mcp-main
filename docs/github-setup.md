@@ -38,7 +38,7 @@ The script auto-detects the repo via `gh repo view`. To target a specific repo o
 change the required checks (semicolon-separated, names may contain spaces):
 
 ```bash
-OWNER_REPO="your-org/solventum-playwright-mcp" ./scripts/github/setup-branch-protection.sh
+OWNER_REPO="your-org/techno-playwright-mcp" ./scripts/github/setup-branch-protection.sh
 STATUS_CHECKS="Smoke Tests" ./scripts/github/setup-branch-protection.sh
 ```
 
@@ -68,7 +68,7 @@ If you prefer the UI: **Settings → Branches → Add branch ruleset** (or class
 The target is a **pipeline configuration, not tied to the branch**, and is controlled by
 two independent variables: `TEST_ENV` selects the tier (the default is **QA**; the
 automation can also be pointed at **dev**, **stage**, or **prod**), and `SITE` selects
-the brand/site to run against (defaulting to `solventum` for full backward compatibility
+the brand/site to run against (defaulting to `techno` for full backward compatibility
 with existing single-site CI setups that don't set `SITE` at all). The workflows
 currently read `vars.BASE_URL` / `vars.TEST_ENV` only - wiring `SITE` into the CI
 workflow matrix is a separate, not-yet-made decision. Setting `vars.SITE` today has
@@ -79,7 +79,7 @@ no effect on hosted CI runs; it only affects local `npm run test:*` invocations 
 ```bash
 gh variable set BASE_URL --body "https://qa.<your-domain>"   # QA base URL
 gh variable set TEST_ENV --body "qa"
-gh variable set SITE --body "solventum"   # no-op for CI today; used by local scripts
+gh variable set SITE --body "techno"   # no-op for CI today; used by local scripts
 ```
 
 To run against a different environment, override these variables (or store
@@ -137,8 +137,8 @@ to add a Workflow.
 ```bash
 gh secret set SMTP_HOST --body "mailserv.3mhealth.com"
 gh secret set SMTP_PORT --body "25"
-gh secret set REPORT_EMAIL_FROM --body "No-reply-MarTech-QA@solventum.com"
-gh secret set REPORT_EMAIL_TO --body "uchoudhary.cw@solventum.com"
+gh secret set REPORT_EMAIL_FROM --body "no-reply@example.com"
+gh secret set REPORT_EMAIL_TO --body "reports@example.com"
 gh secret set TEAMS_WEBHOOK_URL --body "<url from step 7c>"
 
 gh variable set PAGES_URL --body "https://<org>.github.io/<repo>"

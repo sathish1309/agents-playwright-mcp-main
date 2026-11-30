@@ -12,7 +12,7 @@ test.describe('check-scenario-reuse', () => {
     // This test relies on the real git working tree having no staged scenarios/**/*.md
     // files at the time it runs — true in CI and in a clean local checkout.
     const result = await checkScenarioReuse();
-    expect(typeof result.stagedScenarioCount).toBe('number');
+    expect(result.stagedScenarioCount).toBe(0);
     expect(Array.isArray(result.warnings)).toBe(true);
     expect(Array.isArray(result.errors)).toBe(true);
   });
@@ -43,7 +43,7 @@ test.describe('check-scenario-reuse — internals (exercised directly, not via g
         '**Actions:**',
         '  1. I click the "Search" button',
         '**Expected Results:**',
-        '  - the URL contains "solventum"',
+        '  - the URL contains "techno"',
         '',
       ].join('\n')
     );

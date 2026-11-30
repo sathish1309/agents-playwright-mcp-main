@@ -20,7 +20,7 @@ async function getEnvironmentsModule() {
  * authentication).
  * @param {{ topic: string, tags?: string[], env?: string, site?: string }} options - env
  *   defaults to "stage"; valid values come from fixtures/test-data/environments.js.
- *   site is optional (e.g. "solventum", "littmann") and adds a **Site:** line when set.
+ *   site is optional (currently "techno") and adds a **Site:** line when set.
  * @returns {{ template: string }}
  */
 export async function suggestScenarioTemplate({

@@ -1,6 +1,6 @@
-# Solventum Test Framework — Guidelines for Claude / Sophie Code
+# Techno Test Framework — Guidelines for Claude / Sophie Code
 
-This repository uses the Solventum Playwright BDD Framework (v6). The primary agent interface is GitHub Copilot (`.github/agents/`), but the underlying MCP server works with any MCP-compatible client including Claude Code and Sophie.
+This repository uses the Techno Playwright BDD Framework (v6). The primary agent interface is GitHub Copilot (`.github/agents/`), but the underlying MCP server works with any MCP-compatible client including Claude Code and Sophie.
 
 ## MCP tools integration
 
@@ -9,7 +9,7 @@ Sophie use the `mcpServers` key:
 
 ```json
 "mcpServers": {
-  "solventum-framework": {
+  "techno-framework": {
     "command": "node",
     "args": ["./scripts/mcp/server.js"]
   }
@@ -26,9 +26,9 @@ Full tool reference: `scripts/mcp/README.md`
 
 ## Key workflows
 
-- **Writing tests:** See `.github/agents/solventum-tester.agent.md` for the tester agent system prompt and `.github/prompts/` for the scenario-authoring prompt library.
-- **Modifying the framework:** See `.github/agents/solventum-dev.agent.md` for invariants and hard rules.
-- **Reviewing a PR:** See `.github/agents/solventum-reviewer.agent.md` for the review checklist.
+- **Writing tests:** See `.github/agents/Tester.agent.md` for the tester agent system prompt and `.github/prompts/` for the scenario-authoring prompt library.
+- **Modifying the framework:** See `.github/agents/Developer.agent.md` for invariants and hard rules.
+- **Reviewing a PR:** See `.github/agents/Reviewer.agent.md` for the review checklist.
 
 ## Hard rules (apply regardless of platform)
 

@@ -13,7 +13,7 @@ server as the enforcement boundary at every step.
 
 ## Prerequisites
 
-- The `solventum-framework` MCP server registered (`.vscode/mcp.json` for VS Code
+- The `techno-framework` MCP server registered (`.vscode/mcp.json` for VS Code
   Copilot; `CLAUDE.md`'s `mcpServers` block for Claude Code/Sophie — different config
   schemas, don't cross-copy them).
 - Read `.github/prompts/scenario-template.prompt.md` at least once before your first
@@ -26,7 +26,7 @@ server as the enforcement boundary at every step.
 
 1. **Write the scenario in plain language first.** Describe what you want to test as
    you'd explain it to a colleague — don't start with Gherkin syntax. Example: "When a
-   user searches for 'wound care' on the Solventum site, they should see relevant
+   user searches for 'wound care' on the Techno site, they should see relevant
    results."
 2. **Run the MCP `suggest_scenario_template` tool** to get a filled-in Markdown
    skeleton:
@@ -85,5 +85,5 @@ server as the enforcement boundary at every step.
 - Tag taxonomy / naming questions: `steps/README.md` and the scenario linter's error
   output (`scripts/lint-scenarios.js`).
 - MCP tool behavior questions: `scripts/mcp/README.md` (14 tools under
-  `scripts/mcp/tools/` on this branch) or the `@solventum-tester` agent
-  (`.github/agents/solventum-tester.agent.md`).
+  `scripts/mcp/tools/` on this branch) or the `@Tester` agent
+  (`.github/agents/Tester.agent.md`).

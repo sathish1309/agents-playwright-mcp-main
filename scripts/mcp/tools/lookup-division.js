@@ -2,7 +2,7 @@ import { MCPValidationError, ERROR_CODES, makeError } from '../lib/errors.js';
 import { DIVISIONS, DIVISION_BY_KEY } from '../../../fixtures/test-data/divisions.js';
 
 /**
- * Look up a Solventum division by key or nav label (single source of truth:
+ * Look up a Techno division by key or nav label (single source of truth:
  * fixtures/test-data/divisions.js).
  * @param {{ key?: string, navLabel?: string }} options - Provide exactly one of the two.
  * @returns {{ division: object }}

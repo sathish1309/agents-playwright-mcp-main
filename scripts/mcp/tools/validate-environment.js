@@ -28,7 +28,7 @@ async function getSitesModule() {
  * Validate an environment name against fixtures/test-data/environments.js and return
  * its resolved config. When a site is provided, it is validated against
  * fixtures/test-data/sites.js and the returned config includes the site-specific
- * baseUrl. Without a site, falls back to the original solventum-only behavior by
+ * baseUrl. Without a site, falls back to the original techno-only behavior by
  * temporarily setting process.env.TEST_ENV to read the config, then restoring it -
  * safe only because MCP tests run serially (see the inline comment in this file for
  * why).
@@ -70,7 +70,7 @@ export async function validateEnvironment({ env, site } = {}) {
       const config = sitesMod.getSiteEnv(site, env);
       return { valid: true, config, advice: '' };
     }
-    // No site - fall back to solventum (original behavior, backward compatible).
+    // No site - fall back to techno (original behavior, backward compatible).
     // environments.js exports getEnv() which reads process.env.TEST_ENV.
     // NOTE: this mutates the process-global TEST_ENV to obtain the requested env's
     // config, then restores it in the finally block. This is only safe because the MCP

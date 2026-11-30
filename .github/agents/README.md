@@ -1,14 +1,14 @@
-# Solventum Copilot Agents
+# Techno Copilot Agents
 
-Three GitHub Copilot chat agents for the Solventum Playwright BDD framework.
+Three GitHub Copilot chat agents for the Techno Playwright BDD framework.
 
 ## Activating an agent
 
 In VS Code Copilot Chat, click the agent picker (top of chat panel) and select:
 
-- **solventum-tester** — Write and run tests (BAs / SMEs / Product Owners)
-- **solventum-dev** — Modify the framework (developers)
-- **solventum-reviewer** — Review a PR (team leads, reviewers)
+- **Tester** — Write and run tests (BAs / SMEs / Product Owners)
+- **Developer** — Modify the framework (developers)
+- **Reviewer** — Review a PR (team leads, reviewers)
 
 ## Recommended model
 
@@ -20,19 +20,19 @@ These files use the `.agent.md` format standardised by GitHub in 2026. If your C
 
 ## MCP tools
 
-Each agent can call tools from the `solventum-framework` MCP server (registered in `.vscode/mcp.json`). The server starts automatically when the workspace opens. If it fails to start, run `npm run mcp:dev` to debug. Full tool reference: `scripts/mcp/README.md`.
+Each agent can call tools from the `techno-framework` MCP server (registered in `.vscode/mcp.json`). The server starts automatically when the workspace opens. If it fails to start, run `npm run mcp:dev` to debug. Full tool reference: `scripts/mcp/README.md`.
 
-## DOM snapshot cache (solventum-tester)
+## DOM snapshot cache (Tester)
 
 The tester agent uses a local `.dom-snapshots/` cache to avoid re-fetching live page DOM on every scenario. Snapshots are valid for 7 days.
 
-- **Weekly refresh (every Monday):** ask `@solventum-tester` → `refresh all snapshots`
-- **On-demand refresh:** ask `@solventum-tester` → `refresh snapshot for <page-slug>`
+- **Weekly refresh (every Monday):** ask `@Tester` → `refresh all snapshots`
+- **On-demand refresh:** ask `@Tester` → `refresh snapshot for <page-slug>`
 - The `.dom-snapshots/` folder is local only — it is listed in `.gitignore` and must never be committed.
 
-First-time setup: open `@solventum-dev` in Copilot Chat and type `Run the snapshot cache setup`. Or run `node scripts/setup-snapshot-cache.js` directly from the terminal.
+First-time setup: open `@Developer` in Copilot Chat and type `Run the snapshot cache setup`. Or run `node scripts/setup-snapshot-cache.js` directly from the terminal.
 
-## Delta PR review (solventum-reviewer)
+## Delta PR review (Reviewer)
 
 The reviewer agent automatically determines whether a PR is a fresh push or a re-push:
 
@@ -42,7 +42,7 @@ The reviewer agent automatically determines whether a PR is a fresh push or a re
 
 No change to how you invoke the agent — just say `Review PR #<number>`.
 
-No setup needed — the updated `solventum-reviewer.agent.md` handles this automatically.
+No setup needed — the updated `Reviewer.agent.md` handles this automatically.
 
 ## Phase-based prompt library
 

@@ -1,6 +1,6 @@
-# solventum-framework MCP Server
+# techno-framework MCP Server
 
-A local MCP server bundled with the Solventum Playwright BDD framework. Spawned automatically by VS Code Copilot via `.vscode/mcp.json`. No global install or daemon required.
+A local MCP server bundled with the Techno Playwright BDD framework. Spawned automatically by VS Code Copilot via `.vscode/mcp.json`. No global install or daemon required.
 
 ## Quick start
 
@@ -15,7 +15,7 @@ npm run test:mcp       # Run all MCP unit and integration tests
 | Tool | Purpose |
 |---|---|
 | `lint_scenario` | Validate scenario Markdown against the v5.2 template (including the required `# <Feature Title>` heading and hardcoded-hostname check) |
-| `validate_environment` | Confirm TEST_ENV is valid and return its config; accepts optional `site` param (e.g. `"littmann"`) to resolve the site-specific baseUrl |
+| `validate_environment` | Confirm TEST_ENV is valid and return its config; accepts optional `site` param (`"techno"`) to resolve the site-specific baseUrl |
 | `lookup_division` | Look up a division by key or nav label |
 | `lookup_test_data` | Return test data from fixtures/test-data/ by category (`skus`, `search-terms`, `navigation`, `divisions`, `environments`, `sites`, `littmann-urls`) |
 | `scan_pii_patterns` | Scan text or a file for PII pattern matches |

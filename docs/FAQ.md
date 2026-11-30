@@ -7,7 +7,7 @@ in - don't remove an entry just because it seems obvious in hindsight.
 ## Why can't I edit `playwright.config.js` as a tester?
 
 Because it's framework configuration, not scenario authoring - the
-`@solventum-tester` agent's hard rules ([.github/agents/solventum-tester.agent.md](../.github/agents/solventum-tester.agent.md)) explicitly forbid editing `playwright.config.js`, `fixtures/`, `.github/workflows/`, or `package.json`. If you need a framework change, switch to `@solventum-dev`; the tester agent will tell you this itself if you ask it to make one of these changes.
+`@Tester` agent's hard rules ([.github/agents/Tester.agent.md](../.github/agents/Tester.agent.md)) explicitly forbid editing `playwright.config.js`, `fixtures/`, `.github/workflows/`, or `package.json`. If you need a framework change, switch to `@Developer`; the tester agent will tell you this itself if you ask it to make one of these changes.
 
 ## Why was my step rejected as ambiguous or a duplicate?
 

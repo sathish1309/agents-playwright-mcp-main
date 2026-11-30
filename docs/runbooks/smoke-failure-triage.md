@@ -50,11 +50,11 @@ environment issue.
    trace shows the DOM snapshot, network calls, and console at the exact point of
    failure. `playwright-report/environment.txt` records which `TEST_ENV` the run used.
 5. **Special case — `features/ui/search-bar-url-handling.feature`:** this scenario
-   exercises the live Solventum search experience (there is no synthetic/staging double
+   exercises the live Techno search experience (there is no synthetic/staging double
    for the Algolia search widget). If only this scenario is red, check whether the live
    site's search UI or "no results" copy changed before assuming a code regression in
    this repo. Which host it hits depends on the run's `BASE_URL`/`TEST_ENV`, which
-   default to `https://stage.solventum.com` / `stage` unless the `environment`
+   default to `https://demowebshop.tricentis.com` / `stage` unless the `environment`
    `workflow_dispatch` input or the `BASE_URL`/`TEST_ENV` repo variables override them.
 6. **Categorize the root cause:** (the `diagnose_test_failure` MCP tool can suggest a
    category automatically from `playwright-report/results.json` — it maps onto exactly

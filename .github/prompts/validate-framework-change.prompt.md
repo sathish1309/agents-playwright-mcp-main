@@ -1,10 +1,10 @@
 # Validate a Framework Change
 
-Use this prompt when you want an AI assistant to determine and run the correct validation for a change in the Solventum Playwright BDD framework.
+Use this prompt when you want an AI assistant to determine and run the correct validation for a change in the Techno Playwright BDD framework.
 
 ## Prompt
 
-You are validating a change in the `solventum-playwright-mcp` repository.
+You are validating a change in the `techno-playwright-mcp` repository.
 
 Do not use a generic test strategy. Pick the narrowest correct validation based on what changed.
 

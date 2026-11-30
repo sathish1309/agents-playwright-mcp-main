@@ -11,7 +11,7 @@
 # The following capabilities are used to set up reporting on BrowserStack:
 # Set 'projectName' to the name of your project. Example, Marketing Website
 # Note: Avoid using special characters like |, ;, >, <, ", ?, %, /, \, newlines, carriage returns, or tabs in project names
-projectName: Solventum-MarTech-AI-Automation-Framework
+projectName: Techno-MarTech-AI-Automation-Framework
 # Set `buildName` as the name of the job / testsuite being run
 buildName: browserstack build
 # `buildIdentifier` is a unique id to differentiate every execution that gets appended to
@@ -96,17 +96,17 @@ parallelsPerPlatform: 1
 # Learn more about how BrowserStack Local works here -> https://www.browserstack.com/docs/automate/selenium/local-testing-introduction
 browserstackLocal: true # <boolean> (Default false)
 browserStackLocalOptions:
-  # qa/stage/dev hostnames look public (e.g. qa.solventum.com) but only resolve on the
-  # Solventum network -- BrowserStack's local-traffic heuristic won't catch them.
+  # qa/stage/dev hostnames look public (e.g. qa.demowebshop.tricentis.com) but only resolve on the
+  # Techno network -- BrowserStack's local-traffic heuristic won't catch them.
   # IMPORTANT: do NOT use `forceLocal: true` here. It routes ALL traffic (including
   # third-party calls like the Algolia search API) through this tunnel/machine's network.
   # If the corporate egress firewall doesn't allow outbound calls to Algolia's domains,
   # forceLocal silently breaks every search-dependent scenario (stage loads, but search
   # results never come back) while looking like a flaky test. `only` scopes the tunnel to
-  # just the Solventum-network-restricted hosts below; everything else (Algolia, CDNs,
+  # just the Techno-network-restricted hosts below; everything else (Algolia, CDNs,
   # fonts, analytics) is fetched directly by the remote BrowserStack machine instead.
   # Format: comma-separated host,port,sslFlag triples.
-  only: 'stage.solventum.com,443,1,stage.littmann.com,443,1'
+  only: 'stage.demowebshop.tricentis.com,443,1,stage.littmann.com,443,1'
   # localIdentifier: # <string> (Default: null) Needed if you need to run multiple instances of local.
   # Entire list of arguments available here -> https://www.browserstack.com/docs/automate/selenium/manage-incoming-connections
 

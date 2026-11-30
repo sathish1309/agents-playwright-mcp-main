@@ -74,9 +74,9 @@ if (!existsSync(reportSourceDir)) {
 cpSync(reportSourceDir, runDir, { recursive: true });
 
 // Logo lives in the repo (not gh-pages), so it survives across jobs like any source file.
-const logoSrc = join(ROOT, 'assets', 'solventum-logo.png');
+const logoSrc = join(ROOT, 'assets', 'techno-logo.png');
 if (existsSync(logoSrc)) {
-  cpSync(logoSrc, join(ghPages, 'assets', 'solventum-logo.png'));
+  cpSync(logoSrc, join(ghPages, 'assets', 'techno-logo.png'));
 }
 
 // Written by the test workflows (smoke/regression/visual.yml) right before upload-artifact.
@@ -170,14 +170,14 @@ function buildIndex({ latestBySuite }) {
     return `<tr><td style="padding:5px 8px;"><a href="suites/${slug}/">${name}</a></td><td style="padding:5px 8px;">${env}</td><td style="padding:5px 8px;color:${colour};font-weight:bold;">${label}</td><td style="padding:5px 8px;">${s.passed}/${s.total}</td><td style="padding:5px 8px;">${passRate(s)}%</td></tr>`;
   }).join('');
 
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Solventum - MarTech: Automation Test Execution Status</title>
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Techno - MarTech: Automation Test Execution Status</title>
 <style>body{font-family:Arial,sans-serif;max-width:900px;margin:40px auto;padding:20px;color:#333;}
 table{border-collapse:collapse;width:100%;}th,td{border:1px solid #ddd;text-align:left;}th{background:#f5f5f5;padding:6px 8px;}
 header{display:flex;align-items:center;gap:16px;background:#0b1f3a;padding:20px 24px;border-radius:6px;margin-bottom:24px;}
 header img{height:32px;}header h1{color:#fff;margin:0;font-size:25px;}
 a{color:#1a73e8;}</style></head>
 <body>
-<header><img src="assets/solventum-logo.png" alt="Solventum logo"><h1>Solventum - MarTech: Automation Test Execution Status</h1></header>
+<header><img src="assets/techno-logo.png" alt="Techno logo"><h1>Techno - MarTech: Automation Test Execution Status</h1></header>
 <h2>Latest Run Status</h2>
 <table><tr><th>Suite</th><th>Environment</th><th>Result</th><th>Passed/Total</th><th>Pass Rate</th></tr>${rows}</table>
 </body></html>`;

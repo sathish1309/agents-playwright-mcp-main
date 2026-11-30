@@ -46,7 +46,7 @@ jobs:
         env:
           GREP_TAGS: ${{ github.event.inputs.tags || '@regression' }}
           CI: true
-          BASE_URL: ${{ github.event.inputs.environment == 'prod-public' && 'https://www.solventum.com' || github.event.inputs.environment == 'qa' && 'https://qa.solventum.com' || github.event.inputs.environment == 'dev' && 'https://dev.solventum.com' || vars.BASE_URL || 'https://stage.solventum.com' }}
+          BASE_URL: ${{ github.event.inputs.environment == 'prod-public' && 'https://demowebshop.tricentis.com' || github.event.inputs.environment == 'qa' && 'https://demowebshop.tricentis.com' || github.event.inputs.environment == 'dev' && 'https://demowebshop.tricentis.com' || vars.BASE_URL || 'https://demowebshop.tricentis.com' }}
           TEST_ENV: ${{ github.event.inputs.environment || vars.TEST_ENV || 'stage' }}
           # Own subfolder so the next step's html reporter (a separate subfolder) can't
           # clear this run's report — see merge-results.js.

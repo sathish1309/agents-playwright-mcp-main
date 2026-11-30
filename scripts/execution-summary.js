@@ -5,7 +5,7 @@ const results = JSON.parse(fs.readFileSync('playwright-report/results.json', 'ut
 const rows = [];
 
 const SITE_DISPLAY_BY_KEY = {
-  solventum: 'Solventum.com',
+  techno: 'demowebshop.tricentis.com',
   littmann: 'Littmann.com',
   littman: 'Littmann.com',
   'adobe-learning': 'Adobe Learning',
@@ -79,7 +79,7 @@ function inferSiteFromStepTitles(stepTitles) {
 
   const joined = stepTitles.join(' ').toLowerCase();
   if (joined.includes('littmann') || joined.includes('littman')) return 'Littmann.com';
-  if (joined.includes('solventum')) return 'Solventum.com';
+  if (joined.includes('techno')) return 'demowebshop.tricentis.com';
   if (joined.includes('adobe-learning') || joined.includes('adobe learning'))
     return 'Adobe Learning';
 
@@ -120,7 +120,7 @@ function getSiteName({ test, lastResult }) {
     .toLowerCase();
   if (annotationsText.includes('littmann') || annotationsText.includes('littman'))
     return 'Littmann.com';
-  if (annotationsText.includes('solventum')) return 'Solventum.com';
+  if (annotationsText.includes('techno')) return 'demowebshop.tricentis.com';
 
   return 'Unknown Site';
 }

@@ -1,6 +1,6 @@
 # Generating a Feature File from a Scenario
 
-Use with `@solventum-tester` after writing and linting your scenario file.
+Use with `@Tester` after writing and linting your scenario file.
 
 ## Steps
 

@@ -1,5 +1,5 @@
 /**
- * server.js — solventum-framework MCP server stdio entrypoint.
+ * server.js — techno-framework MCP server stdio entrypoint.
  * Spawned by Copilot via .vscode/mcp.json.
  *
  * To test manually: npm run mcp:inspect
@@ -25,7 +25,7 @@ import { diffScenariosVsFeatures } from './tools/diff-scenarios-vs-features.js';
 import { findDuplicateScenarios } from './tools/find-duplicate-scenarios.js';
 import { matchScenarioSteps } from './tools/match-scenario-steps.js';
 
-const server = new McpServer({ name: 'solventum-framework', version: '6.0.0' });
+const server = new McpServer({ name: 'techno-framework', version: '6.0.0' });
 
 const wrap = (fn) => async (input) => {
   try {
@@ -54,14 +54,14 @@ server.tool('validate_environment',
   {
     env: z.string().describe('Environment name: prod-public, dev, qa, or stage'),
     site: z.string().optional().describe(
-      'Site key (e.g. "solventum", "littmann", "adobe-learning"). Defaults to solventum '
+      'Site key: "techno". Defaults to techno '
       + 'when omitted.'
     ),
   },
   wrap(validateEnvironment));
 
 server.tool('lookup_division',
-  'Look up a Solventum division by key or nav label.',
+  'Look up a Techno division by key or nav label.',
   { key: z.string().optional(), navLabel: z.string().optional() },
   wrap(lookupDivision));
 
@@ -113,7 +113,7 @@ server.tool('suggest_scenario_template',
     tags: z.array(z.string()).optional(),
     env: z.string().default('stage'),
     site: z.string().optional().describe(
-      'Site key (e.g. "solventum", "littmann"). Omit for default Solventum. Adds **Site:** ' +
+      'Site key: "techno". Omit for the default Techno site. Adds **Site:** ' +
         'field to the template.'
     ),
   },

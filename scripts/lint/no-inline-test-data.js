@@ -4,7 +4,7 @@
 // (POST, PATCH, DELETE, PROD, STAGE, JSON, HTTP, HTML, TRUE, FALSE, ...) are not
 // false-positived - real SKUs in this repo always contain a digit (e.g. WOUND-CARE-001).
 const SKU_RE = /^(?=[A-Z0-9-]*\d)[A-Z][A-Z0-9-]{3,}$/;
-// Catches any Solventum/Littmann-style relative path, not just /home/, and any
+// Catches any Techno/Littmann-style relative path, not just /home/, and any
 // absolute URL literal (which should never appear in a step file at all -
 // base URLs come from sites.js via getSiteEnv()/the {site} parameter type).
 const RELATIVE_URL_RE = /^\/en-us\//;

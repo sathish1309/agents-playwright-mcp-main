@@ -16,7 +16,7 @@ function writePr1NavigationScenario() {
     '**Tags:** @smoke @navigation',
     '**Environment:** prod-public',
     '**Preconditions:**',
-    '  - The Solventum homepage is accessible',
+    '  - The Techno homepage is accessible',
     '**Actions:**',
     '  1. Click the Medical link in the main navigation',
     '**Expected Results:**',

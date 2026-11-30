@@ -18,7 +18,7 @@ patterns the framework scans for.
 | `sku` | Yes | The product identifier as it appears in the source system. | Free text, no spaces. Must be unique within the file. |
 | `product_name` | Yes | Human-readable product name, used to make scenarios and review diffs readable. | Free text. Quote the field if it contains a comma. |
 | `environment_availability` | Yes | Which environment tiers the SKU actually resolves in. | One or more of `prod-public`, `dev`, `qa`, `stage` — comma-separated inside double quotes. These are the keys of `ENVIRONMENTS` in `fixtures/test-data/environments.js`; no other value is accepted. Note the public tier is `prod-public`, not `prod`. |
-| `division` | Yes | The Solventum division that owns the product. | Exactly one `displayName` from `fixtures/test-data/divisions.js`: `Medical`, `Oral Care`, `Health Information & Technology`, `Purification & Filtration`, `Patients & Consumers`. |
+| `division` | Yes | The Techno division that owns the product. | Exactly one `displayName` from `fixtures/test-data/divisions.js`: `Medical`, `Oral Care`, `Health Information & Technology`, `Purification & Filtration`, `Patients & Consumers`. |
 | `source_system` | Yes | The system of record the value was taken from. | Typically `Akeneo` (PIM) or `Algolia` (search index) — the two systems `fixtures/test-data/skus.js` sources SKUs from. Name any other system explicitly. |
 | `supplied_by` | Yes | Who to contact about this row when it goes stale. | A name or team. Do not include email addresses, phone numbers, or other contact details. |
 | `date_added_last_verified` | Yes | When the row was added, or last confirmed still correct. | ISO 8601 date, `YYYY-MM-DD`. |

@@ -1,6 +1,6 @@
 # PR Review Checklist
 
-Use with `@solventum-reviewer`. Prompt: "Review this PR. Run the full invariant checklist and give me the suggested comment."
+Use with `@Reviewer`. Prompt: "Review this PR. Run the full invariant checklist and give me the suggested comment."
 
 ## What the agent checks
 

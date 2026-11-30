@@ -1,6 +1,6 @@
 {
   "servers": {
-    "solventum-framework": {
+    "techno-framework": {
       "command": "node",
       "args": ["${workspaceFolder}/scripts/mcp/server.js"],
       "env": {

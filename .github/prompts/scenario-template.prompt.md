@@ -15,13 +15,13 @@ before committing.
 **Tags:** @smoke @navigation @uses-synthetic-data
 **Environment:** stage
 **Preconditions:**
-  - The Solventum homepage is accessible
+  - The Techno homepage is accessible
 
 **Test Data:** (optional)
   - Search query: wound care
 
 **Actions:**
-  1. Navigate to the Solventum homepage
+  1. Navigate to the Techno homepage
   2. Click the Medical link in the main navigation
 
 **Expected Results:**
@@ -36,34 +36,20 @@ before committing.
 
 | Value | Target | Auth required |
 |---|---|---|
-| `prod-public` | https://www.solventum.com | No |
-| `dev` | https://dev.solventum.com | Yes - add `@uses-synthetic-data` or `@uses-real-data` |
-| `qa` | https://qa.solventum.com | Yes — add `@uses-synthetic-data` or `@uses-real-data` |
-| `stage` | https://stage.solventum.com | Yes — add `@uses-synthetic-data` or `@uses-real-data` |
+| `prod-public` | https://demowebshop.tricentis.com | No |
+| `dev` | https://demowebshop.tricentis.com | Yes - add `@uses-synthetic-data` or `@uses-real-data` |
+| `qa` | https://demowebshop.tricentis.com | Yes — add `@uses-synthetic-data` or `@uses-real-data` |
+| `stage` | https://demowebshop.tricentis.com | Yes — add `@uses-synthetic-data` or `@uses-real-data` |
 
 ## Site field (optional)
 
-Add `**Site:**` to a scenario block when it targets a site other than Solventum. Omitting
-`**Site:**` defaults to `solventum`.
-
-| Site | Base URL (`prod-public`) | Notes |
-|---|---|---|
-| `solventum` | https://www.solventum.com | Supports all environment tiers above (default) |
-| `littmann` | https://www.littmann.com | Supports all environment tiers above |
-| `adobe-learning` | https://learning.solventum.com | Single URL - same regardless of Environment |
-
-Cross-site steps (for a scenario that must visit a site other than its own `**Site:**`):
-
-```gherkin
-Given I am on the littmann site
-Given I am on the adobe-learning site at "/some/path"
-Given I am on the littmann site at the "Hear the Difference" page
-```
+The only supported site is `techno`, which is also the default. Omit `**Site:**` or
+set it to `techno`.
 
 ## Hardcoded URL / hostname rule
 
 Scenario prose (Preconditions, Actions, Expected Results) must never contain a literal
-`https://` URL **or** a bare site hostname (e.g. `solventum.com`). Both are the same
+`https://` URL **or** a bare site hostname (e.g. `demowebshop.tricentis.com`). Both are the same
 hardcoded-value smell. Use a site/page-label step, a `<domain>/<site>` Examples
 placeholder (Scenario Outline), or a `fixtures/test-data/` value instead.
 
@@ -80,14 +66,9 @@ group with `And`. Authors write natural prose in the markdown — they do **not*
 ## Scenario Outline (multiple values, one scenario)
 
 Add an optional `**Examples:**` markdown table to a scenario block when the *same*
-Actions/Expected Results should run against 2+ values and only that value changes —
-most commonly `site`. Its presence is the only trigger: no new `**Site:**` value like
-`outline` is needed. Reference each column with a `<name>` placeholder anywhere in
+Actions/Expected Results should run against 2+ values and only that value changes. Its
+presence is the only trigger. Reference each column with a `<name>` placeholder anywhere in
 Preconditions/Actions/Expected Results (bare or inside a quoted string — both work).
-
-`**Site:**` and an Examples column literally named `site` are **mutually exclusive** —
-one pins a single site, the other varies it per row. Omit `**Site:**` entirely when
-using a `site` Examples column.
 
 ```markdown
 ## Scenario: Search bar treats a full URL as plain text, not a navigation target
@@ -96,7 +77,7 @@ using a `site` Examples column.
 **Environment:** stage
 
 **Preconditions:**
-  - I am on the <site> site at the "Home" page
+  - I am on the Techno site at the "Home" page
 
 **Actions:**
   1. I enter the external-URL search probe into the search bar
@@ -107,23 +88,22 @@ using a `site` Examples column.
   - the URL should contain "<domain>"
 
 **Examples:**
-  | site      | domain        |
-  |-----------|---------------|
-  | solventum | solventum.com |
-  | littmann  | littmann.com  |
+  | domain                     |
+  |----------------------------|
+  | demowebshop.tricentis.com |
 ```
 
 `generate_feature_skeleton` emits this as a real Gherkin `Scenario Outline:` +
 `Examples:` table (one Playwright test case per row). `lint_scenario` rejects a
-`<placeholder>` with no matching column, a column nobody references, a ragged table, a
-table with no data rows, and the `**Site:**`/`site`-column contradiction above.
+`<placeholder>` with no matching column, a column nobody references, a ragged table, or a
+table with no data rows.
 
 Before proposing an Outline, check whether the framework already normalizes the
 difference you were about to branch on — for example, cookie-consent dismissal
-(`fixtures/consent.fixture.js`) runs automatically on every UI test regardless of site,
-so "for Littmann, accept the cookie banner" usually needs no scenario text at all. Only
-fall back to separate `## Scenario:` blocks when the *steps themselves* genuinely differ
-per value — a Cucumber Outline reuses identical steps for every Examples row.
+(`fixtures/consent.fixture.js`) runs automatically on every UI test, so it usually needs
+no scenario text at all. Only fall back to separate `## Scenario:` blocks when the
+*steps themselves* genuinely differ per value — a Cucumber Outline reuses identical
+steps for every Examples row.
 
 ## Step reuse and page objects
 
