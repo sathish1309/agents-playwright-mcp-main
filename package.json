@@ -50,7 +50,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.12.1",
     "@playwright/test": "^1.61.1",
-    "@types/node": "^24.13.2",
+    "@types/node": "^26.6.11",
     "browserstack-node-sdk": "^1.68.0",
     "eslint": "^8.57.1",
     "eslint-plugin-local": "file:scripts/lint",
